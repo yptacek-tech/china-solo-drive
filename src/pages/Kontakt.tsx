@@ -29,7 +29,7 @@ const Kontakt = () => {
 
             {/* Primary Action - Email Card */}
             <motion.a
-              href="mailto:info@cinasolo.cz"
+              href="mailto:kontakt@cinasolo.cz"
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.4, delay: 0.2 }}
@@ -42,7 +42,7 @@ const Kontakt = () => {
                   <Mail className="w-8 h-8 md:w-10 md:h-10 text-action" />
                 </div>
                 <span className="text-xl md:text-2xl font-semibold text-foreground group-hover:text-action transition-colors">
-                  info@cinasolo.cz
+                  kontakt@cinasolo.cz
                 </span>
                 <span className="text-sm text-muted-foreground">
                   Klikněte pro odeslání e-mailu

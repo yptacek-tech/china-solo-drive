@@ -48,7 +48,7 @@ const Success = () => {
               <ol className="space-y-3 text-muted-foreground">
                 <li className="flex items-start gap-3">
                   <span className="flex items-center justify-center w-6 h-6 rounded-full bg-action/20 text-action text-sm font-bold shrink-0">1</span>
-                  <span>Vyčkejte na potvrzení platby a instrukce e-mailem. Pokud potvrzení nedorazí, napište na info@cinasolo.cz bez příloh s doklady.</span>
+                  <span>Vyčkejte na potvrzení platby a instrukce e-mailem. Pokud potvrzení nedorazí, napište na kontakt@cinasolo.cz bez příloh s doklady.</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="flex items-center justify-center w-6 h-6 rounded-full bg-action/20 text-action text-sm font-bold shrink-0">2</span>

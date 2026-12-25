@@ -28,7 +28,7 @@ const Hero = () => (
         <div className="mt-8 flex flex-wrap gap-x-5 gap-y-3 border-t border-slate-200 pt-5 text-xs font-medium text-slate-600">
           <span className="flex items-center gap-2"><BookOpen size={16} className="text-orange-800" />Průvodce v češtině</span>
           <span className="flex items-center gap-2"><FileText size={16} className="text-orange-800" />Doklady přímo agentuře</span>
-          <a href="mailto:info@cinasolo.cz" className="flex items-center gap-2 underline-offset-4 hover:underline"><Mail size={16} className="text-orange-800" />Kontakt před nákupem</a>
+          <a href="mailto:kontakt@cinasolo.cz" className="flex items-center gap-2 underline-offset-4 hover:underline"><Mail size={16} className="text-orange-800" />Kontakt před nákupem</a>
         </div>
       </div>
       <div className="relative overflow-hidden rounded-[1.5rem] bg-slate-900 shadow-xl">
