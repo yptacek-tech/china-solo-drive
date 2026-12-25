@@ -35,7 +35,7 @@ const PricingSection = () => {
             <div className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-5">
               <p className="text-sm font-semibold">Máte blízko k odletu nebo si nejste jistí postupem?</p>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Nejdřív nám napište město, kde budete žádat, a termín cesty. K dotazu nepřikládejte doklady.</p>
-              <a href="mailto:info@cinasolo.cz" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-orange-800 underline underline-offset-4"><MessageCircle size={16} />Zeptat se před objednávkou</a>
+              <a href="mailto:kontakt@cinasolo.cz" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-orange-800 underline underline-offset-4"><MessageCircle size={16} />Zeptat se před objednávkou</a>
             </div>
           </div>
           <div className="overflow-hidden rounded-2xl border border-slate-200 shadow-lg">

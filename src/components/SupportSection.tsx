@@ -13,7 +13,7 @@ const SupportSection = () => (
           <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/5 text-lg font-bold text-orange-200" aria-hidden="true">JP</span>
           <div><p className="font-semibold">Jan Ptáček · Čína Solo</p><p className="mt-1 text-sm text-slate-300">IČO 24398489</p></div>
         </div>
-        <a href="mailto:info@cinasolo.cz" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg text-base font-semibold text-orange-200 underline underline-offset-4"><Mail size={18} />info@cinasolo.cz<ArrowUpRight size={16} /></a>
+        <a href="mailto:kontakt@cinasolo.cz" className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-lg text-base font-semibold text-orange-200 underline underline-offset-4"><Mail size={18} />kontakt@cinasolo.cz<ArrowUpRight size={16} /></a>
         <p className="mt-1 text-sm leading-relaxed text-slate-300">Napište i před nákupem. Stačí termín cesty a město; skeny dokladů neposílejte.</p>
       </div>
       <div className="space-y-0 divide-y divide-white/15 rounded-2xl border border-white/15 bg-white/5 px-6">

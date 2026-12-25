@@ -10,7 +10,7 @@ const Terms = () => (
       <div className="space-y-8 text-muted-foreground leading-relaxed">
         <section>
           <h2 className="text-xl font-semibold text-foreground mb-3">1. Provozovatel a role Čína Solo</h2>
-          <p>Čína Solo provozuje Jan Ptáček, IČO 24398489, Nad Okrouhlíkem 2372/14, 182 00 Praha, Česká republika, e-mail info@cinasolo.cz (dále „Koordinátor“). Objednatel balíčku je dále označen jako „Klient“.</p>
+          <p>Čína Solo provozuje Jan Ptáček, IČO 24398489, Nad Okrouhlíkem 2372/14, 182 00 Praha, Česká republika, e-mail kontakt@cinasolo.cz (dále „Koordinátor“). Objednatel balíčku je dále označen jako „Klient“.</p>
           <p className="mt-3">Koordinátor poskytuje praktické informační know-how a koordinaci objednávky překladu u agentury v Číně. Není překladatelem, čínským úřadem ani vydavatelem řidičských oprávnění. Nepodává za Klienta žádost a nezastupuje jej při správním řízení. Překlad vyhotovuje čínská překladatelská agentura (dále „Agentura“).</p>
         </section>
         <section>
@@ -40,17 +40,17 @@ const Terms = () => (
         </section>
         <section>
           <h2 className="text-xl font-semibold text-foreground mb-3">6. Chyby, nedoručení a reklamace</h2>
-          <p>Problém oznamte na info@cinasolo.cz s číslem objednávky a popisem bez kopií dokladů. Koordinátor přijme reklamaci své služby a pomůže řešit chybu překladu s Agenturou nebo nedoručení s Agenturou a dopravcem. Podle povahy vady přichází v úvahu oprava, nové dodání, přiměřená sleva či vrácení odpovídající částky v souladu se zákonem. Reklamace bude vyřízena v zákonné lhůtě.</p>
+          <p>Problém oznamte na kontakt@cinasolo.cz s číslem objednávky a popisem bez kopií dokladů. Koordinátor přijme reklamaci své služby a pomůže řešit chybu překladu s Agenturou nebo nedoručení s Agenturou a dopravcem. Podle povahy vady přichází v úvahu oprava, nové dodání, přiměřená sleva či vrácení odpovídající částky v souladu se zákonem. Reklamace bude vyřízena v zákonné lhůtě.</p>
           <p className="mt-3">Koordinátor nezaručuje kladné rozhodnutí čínského úřadu. Zamítnutí žádosti však samo o sobě nevylučuje reklamaci vadné služby či vadného překladu ani jiná zákonná práva Klienta. Rozlišuje se rozhodnutí úřadu nezávislé na kvalitě dodané služby a skutečná vada plnění.</p>
         </section>
         <section>
           <h2 className="text-xl font-semibold text-foreground mb-3">7. Zrušení objednávky a odstoupení</h2>
-          <p>Chcete-li objednávku zrušit, napište co nejdříve na info@cinasolo.cz. Spotřebitel má u smlouvy uzavřené na dálku právo odstoupit do 14 dnů od uzavření, pokud se na konkrétní plnění neuplatní zákonná výjimka. Odstoupení můžete poslat e-mailem nebo poštou; stačí uvést své jméno, kontakt, číslo a datum objednávky a jednoznačné oznámení, že odstupujete.</p>
+          <p>Chcete-li objednávku zrušit, napište co nejdříve na kontakt@cinasolo.cz. Spotřebitel má u smlouvy uzavřené na dálku právo odstoupit do 14 dnů od uzavření, pokud se na konkrétní plnění neuplatní zákonná výjimka. Odstoupení můžete poslat e-mailem nebo poštou; stačí uvést své jméno, kontakt, číslo a datum objednávky a jednoznačné oznámení, že odstupujete.</p>
           <p className="mt-3">Zahájení služby či dodání digitálního průvodce před koncem této lhůty a případná ztráta práva na odstoupení se řídí zákonem a vyžadovaným výslovným souhlasem a poučením. Samotné přijetí těchto podmínek nepovažujeme za automatické vzdání se práva. Zpřístupnění průvodce samo o sobě neznamená automatickou ztrátu práv ke všem ostatním částem balíčku.</p>
           <p className="mt-3">Při platném odstoupení vrátíme příslušné prostředky zákonným způsobem a v zákonné lhůtě. Případná úhrada již poskytnuté části služby závisí na splnění zákonných podmínek, nikoli pouze na tom, že byla provedena rezervace u Agentury.</p>
           <div className="mt-4 rounded-lg border border-border p-4 text-sm">
             <strong className="text-foreground">Vzor oznámení:</strong>
-            <p className="mt-2">Adresát: Jan Ptáček, info@cinasolo.cz, Nad Okrouhlíkem 2372/14, 182 00 Praha. Oznamuji, že odstupuji od smlouvy o službě Čína Solo. Číslo a datum objednávky: … Jméno a adresa spotřebitele: … Datum oznámení: … Podpis, pokud je oznámení zasíláno v listinné podobě: …</p>
+            <p className="mt-2">Adresát: Jan Ptáček, kontakt@cinasolo.cz, Nad Okrouhlíkem 2372/14, 182 00 Praha. Oznamuji, že odstupuji od smlouvy o službě Čína Solo. Číslo a datum objednávky: … Jméno a adresa spotřebitele: … Datum oznámení: … Podpis, pokud je oznámení zasíláno v listinné podobě: …</p>
           </div>
         </section>
         <section>
