@@ -18,7 +18,7 @@ const SupportSection = () => (
       </div>
       <div className="mt-6 rounded-xl border border-border p-5 text-sm text-muted-foreground leading-relaxed">
         <h3 className="font-semibold text-foreground mb-2">Dotaz před nákupem nebo problém s objednávkou?</h3>
-        <p>Napište na <a className="underline" href="mailto:info@cinasolo.cz">info@cinasolo.cz</a>.
+        <p>Napište na <a className="underline" href="mailto:kontakt@cinasolo.cz">kontakt@cinasolo.cz</a>.
           Podrobnosti o agentuře si můžete vyžádat předem. K dotazům nepřikládejte doklady.
           U chyby překladu koordinujeme opravu, u nedoručení prověření zásilky.{" "}
           <Link className="underline" to="/obchodni-podminky">Pravidla nápravy a odstoupení</Link>.

@@ -13,12 +13,12 @@ const Privacy = () => {
         <div className="space-y-8 text-muted-foreground leading-relaxed">
           <section className="rounded-xl border border-border bg-card p-6">
             <h2 className="text-xl font-semibold text-foreground mb-3">Doklady jdou přímo agentuře</h2>
-            <p>Čína Solo nevyžaduje ani nearchivuje skeny pasu a řidičského průkazu. Pro překlad je zasíláte přímo agentuře v Číně na kontakt uvedený v instrukcích. Na info@cinasolo.cz je neposílejte. Před odesláním si ověřte příjemce a jeho informace o zpracování údajů.</p>
+            <p>Čína Solo nevyžaduje ani nearchivuje skeny pasu a řidičského průkazu. Pro překlad je zasíláte přímo agentuře v Číně na kontakt uvedený v instrukcích. Na kontakt@cinasolo.cz je neposílejte. Před odesláním si ověřte příjemce a jeho informace o zpracování údajů.</p>
             <p className="mt-3">Odlišné jsou kontaktní a objednávkové údaje: ty potřebujeme pro komunikaci, úhradu agentury a koordinaci dopravy. Tvrzení, že nezpracováváme vůbec žádné osobní údaje, by proto nebylo přesné.</p>
           </section>
           <section>
             <h2 className="text-xl font-semibold text-foreground mb-3">Kdo za údaje odpovídá</h2>
-            <p>Provozovatel a koordinátor Čína Solo: Jan Ptáček, IČO 24398489, Nad Okrouhlíkem 2372/14, 182 00 Praha, Česká republika. Kontakt pro soukromí a objednávky: <a href="mailto:info@cinasolo.cz" className="underline">info@cinasolo.cz</a>.</p>
+            <p>Provozovatel a koordinátor Čína Solo: Jan Ptáček, IČO 24398489, Nad Okrouhlíkem 2372/14, 182 00 Praha, Česká republika. Kontakt pro soukromí a objednávky: <a href="mailto:kontakt@cinasolo.cz" className="underline">kontakt@cinasolo.cz</a>.</p>
           </section>
           <section>
             <h2 className="text-xl font-semibold text-foreground mb-3">Co zpracováváme a proč</h2>
@@ -58,7 +58,7 @@ const Privacy = () => {
           </section>
           <section>
             <h2 className="text-xl font-semibold text-foreground mb-3">Vaše práva</h2>
-            <p>Podle použitelných podmínek můžete žádat přístup, opravu, výmaz, omezení či přenos údajů a vznést námitku. Souhlas s měřením můžete odvolat v nastavení cookies. Pro další žádosti napište na info@cinasolo.cz; ověření totožnosti řešíme přiměřeně konkrétní žádosti. Stížnost můžete podat u <a className="underline" href="https://uoou.gov.cz/">Úřadu pro ochranu osobních údajů</a>.</p>
+            <p>Podle použitelných podmínek můžete žádat přístup, opravu, výmaz, omezení či přenos údajů a vznést námitku. Souhlas s měřením můžete odvolat v nastavení cookies. Pro další žádosti napište na kontakt@cinasolo.cz; ověření totožnosti řešíme přiměřeně konkrétní žádosti. Stížnost můžete podat u <a className="underline" href="https://uoou.gov.cz/">Úřadu pro ochranu osobních údajů</a>.</p>
           </section>
           <p className="text-sm border-t border-border pt-4">Aktualizováno 14. listopadu 2026.</p>
         </div>

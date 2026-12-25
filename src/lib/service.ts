@@ -17,7 +17,7 @@ export const faqItems = [
   {
     question: "Komu platím a kdo mi pomůže s objednávkou?",
     answer:
-      "Platbu za balíček přijímá provozovatel Čína Solo Jan Ptáček, IČO 24398489, přes platební bránu Stripe. Z přijaté platby hradí náklady na překlad a zvolenou dopravu agentuře. Dotazy k objednávce a případné problémy řešte přes info@cinasolo.cz. Číslo karty zpracovává Stripe, nikoli Čína Solo.",
+      "Platbu za balíček přijímá provozovatel Čína Solo Jan Ptáček, IČO 24398489, přes platební bránu Stripe. Z přijaté platby hradí náklady na překlad a zvolenou dopravu agentuře. Dotazy k objednávce a případné problémy řešte přes kontakt@cinasolo.cz. Číslo karty zpracovává Stripe, nikoli Čína Solo.",
   },
   {
     question: "Uvidí Čína Solo můj pas nebo řidičský průkaz?",
@@ -27,7 +27,7 @@ export const faqItems = [
   {
     question: "Jak zjistím, komu dokumenty posílám?",
     answer:
-      "Před odesláním dokladů obdržíte přímý kontakt na zhotovitele v Číně. Podrobnosti o agentuře a požadavcích na podklady si můžete vyžádat už před objednávkou na info@cinasolo.cz; k dotazu nepřikládejte skeny dokladů. Před odesláním zkontrolujte příjemce a seznam požadovaných podkladů.",
+      "Před odesláním dokladů obdržíte přímý kontakt na zhotovitele v Číně. Podrobnosti o agentuře a požadavcích na podklady si můžete vyžádat už před objednávkou na kontakt@cinasolo.cz; k dotazu nepřikládejte skeny dokladů. Před odesláním zkontrolujte příjemce a seznam požadovaných podkladů.",
   },
   {
     question: "Co zahrnuje cena a co se platí zvlášť?",
@@ -47,7 +47,7 @@ export const faqItems = [
   {
     question: "Co když je v překladu chyba nebo zásilka nedorazí?",
     answer:
-      "Napište na info@cinasolo.cz s číslem objednávky a stručným popisem problému, bez kopií dokladů. Pomůžeme zajistit opravu u agentury nebo prověření zásilky. Způsob nápravy a případné vrácení peněz závisí na povaze problému a vašich zákonných právech; podrobnosti najdete v obchodních podmínkách.",
+      "Napište na kontakt@cinasolo.cz s číslem objednávky a stručným popisem problému, bez kopií dokladů. Pomůžeme zajistit opravu u agentury nebo prověření zásilky. Způsob nápravy a případné vrácení peněz závisí na povaze problému a vašich zákonných právech; podrobnosti najdete v obchodních podmínkách.",
   },
   {
     question: "Musím si překlad objednat přes Čína Solo?",
