@@ -1,52 +1,69 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useCookieConsent } from "@/hooks/useCookieConsent";
 
-const CookieBanner = () => {
-  const { preferences, hasMadeChoice, settingsOpen, savePreferences, acceptAll, rejectAll, closeSettings } = useCookieConsent();
+const CookiePanel = () => {
+  const { preferences, hasMadeChoice, savePreferences, acceptAll, rejectAll, closeSettings } = useCookieConsent();
   const [selection, setSelection] = useState(preferences);
-  useEffect(() => { if (settingsOpen) setSelection(preferences); }, [settingsOpen, preferences]);
-  if (!settingsOpen) return null;
+  const [showPreferences, setShowPreferences] = useState(hasMadeChoice);
+  const preferencesId = useId();
+
+  useEffect(() => { setSelection(preferences); }, [preferences]);
+
   return (
-    <section aria-labelledby="cookies-title"
-      className="fixed bottom-0 left-0 right-0 z-[60] max-h-[85dvh] overflow-y-auto border-t border-border bg-card p-4 shadow-xl">
-      <div className="container max-w-4xl">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <h2 id="cookies-title" className="font-semibold text-foreground">Vaše soukromí, vaše volba</h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Web i objednávka fungují bez volitelných cookies. Analytiku a reklamní měření zapneme jen s vaším souhlasem.
-              Volbu můžete kdykoli změnit v patičce.{" "}
-              <Link to="/ochrana-osobnich-udaju" className="underline">Podrobnosti o cookies a údajích</Link>.
-            </p>
+    <section aria-labelledby="cookies-title" aria-describedby="cookies-summary"
+      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[60] mx-auto max-h-[85dvh] max-w-4xl overflow-y-auto rounded-2xl border border-border bg-card px-4 py-3 shadow-[0_8px_32px_-8px_rgba(15,23,42,0.3)] sm:inset-x-5 sm:px-5 sm:py-4">
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-6">
+        <div>
+          <h2 id="cookies-title" className="text-base font-semibold text-foreground">Cookies</h2>
+          <p id="cookies-summary" className="mt-1 text-sm leading-5 text-muted-foreground">
+            Volitelné cookies používáme k měření návštěvnosti a reklam.
+          </p>
+          <div className="mt-1 flex flex-wrap items-center gap-x-4 text-sm">
+            <Button type="button" variant="link" className="h-9 px-0 underline underline-offset-4"
+              aria-expanded={showPreferences} aria-controls={preferencesId}
+              onClick={() => setShowPreferences(open => !open)}>
+              {showPreferences ? "Skrýt nastavení" : "Nastavení"}
+            </Button>
+            <Link to="/ochrana-osobnich-udaju" className="inline-flex min-h-9 items-center rounded-sm text-muted-foreground underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">O cookies</Link>
           </div>
-          {hasMadeChoice && <button type="button" onClick={closeSettings} aria-label="Zavřít nastavení cookies"
-            className="shrink-0 rounded px-2 py-1 text-sm underline">Zavřít</button>}
         </div>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border p-3 text-sm">
+        <div className="grid grid-cols-2 gap-2 md:shrink-0">
+          <Button type="button" className="h-11 px-2 text-xs sm:px-4 sm:text-sm" onClick={rejectAll}>Odmítnout volitelné</Button>
+          <Button type="button" className="h-11 px-2 text-xs sm:px-4 sm:text-sm" onClick={acceptAll}>Přijmout vše</Button>
+        </div>
+      </div>
+      <div id={preferencesId} hidden={!showPreferences} className="mt-3 border-t border-border pt-3">
+        <fieldset className="grid gap-2 sm:grid-cols-2">
+          <legend className="sr-only">Volitelné cookies</legend>
+          <label className="flex cursor-pointer items-start gap-3 rounded-xl bg-muted/60 p-3 text-sm">
             <input type="checkbox" checked={selection.analytics}
               onChange={event => setSelection(current => ({ ...current, analytics: event.target.checked }))}
-              className="mt-1" />
-            <span><strong>Analytika</strong><span className="mt-1 block text-muted-foreground">
-              Google Analytics: návštěvnost a používání webu.</span></span>
+              className="mt-0.5 size-4 shrink-0 accent-primary" />
+            <span><strong>Analytika</strong><span className="mt-0.5 block text-muted-foreground">
+              Měření návštěvnosti pomocí Google Analytics.</span></span>
           </label>
-          <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border p-3 text-sm">
+          <label className="flex cursor-pointer items-start gap-3 rounded-xl bg-muted/60 p-3 text-sm">
             <input type="checkbox" checked={selection.marketing}
               onChange={event => setSelection(current => ({ ...current, marketing: event.target.checked }))}
-              className="mt-1" />
-            <span><strong>Reklamní měření</strong><span className="mt-1 block text-muted-foreground">
-              Google Ads a Meta Pixel: měření reklamy a reklamní publika.</span></span>
+              className="mt-0.5 size-4 shrink-0 accent-primary" />
+            <span><strong>Reklamní měření</strong><span className="mt-0.5 block text-muted-foreground">
+              Měření reklamy a reklamní publika pomocí Google Ads a Meta Pixelu.</span></span>
           </label>
-        </div>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <Button type="button" variant="outline" onClick={rejectAll}>Odmítnout volitelné</Button>
+        </fieldset>
+        <div className="mt-3 flex justify-end gap-2">
+          {hasMadeChoice && <Button type="button" variant="ghost" onClick={closeSettings}>Zavřít</Button>}
           <Button type="button" variant="outline" onClick={() => savePreferences(selection)}>Uložit výběr</Button>
-          <Button type="button" variant="outline" onClick={acceptAll}>Přijmout vše</Button>
         </div>
       </div>
     </section>
   );
 };
+
+const CookieBanner = () => {
+  const { settingsOpen } = useCookieConsent();
+  return settingsOpen ? <CookiePanel /> : null;
+};
+
 export default CookieBanner;

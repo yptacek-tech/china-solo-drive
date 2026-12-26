@@ -37,6 +37,8 @@ describe("cookie choice controls tracking across components", () => {
   });
   it("applies an analytics-only choice immediately and lets the footer control reopen it", () => {
     render(<App />);
+    expect(screen.queryByRole("checkbox", { name: /Analytika/ })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Nastavení" }));
     fireEvent.click(screen.getByRole("checkbox", { name: /Analytika/ }));
     fireEvent.click(screen.getByRole("button", { name: "Uložit výběr" }));
     expect(document.getElementById("consented-google-tag")).not.toBeNull();
@@ -53,7 +55,7 @@ describe("cookie choice controls tracking across components", () => {
   it("does not reuse the legacy blanket consent", () => {
     localStorage.setItem("cookie-consent", "accepted");
     render(<App />);
-    expect(screen.getByRole("button", { name: "Uložit výběr" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Nastavení" })).toHaveAttribute("aria-expanded", "false");
     expect(document.querySelectorAll("script")).toHaveLength(0);
   });
   it("ignores expired and malformed records", () => {
@@ -76,6 +78,6 @@ describe("cookie choice controls tracking across components", () => {
       window.dispatchEvent(new StorageEvent("storage", { key: "cookie-consent-v2" }));
     });
     expect((window as unknown as Record<string, unknown>)["ga-disable-G-G0TRYRJ6J5"]).toBe(true);
-    expect(screen.getByRole("button", { name: "Uložit výběr" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Odmítnout volitelné" })).toBeInTheDocument();
   });
 });

@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { DELIVERY_CHECKOUTS, type DeliveryRegion } from "@/lib/stripe";
+import { DELIVERY_CHECKOUTS, type DeliveryOption } from "@/lib/stripe";
 import { SERVICE_PRICE_CZK } from "@/lib/service";
 import { Link } from "react-router-dom";
 
@@ -13,9 +13,12 @@ const features = [
   "Koordinace doručení do ČR nebo na adresu v Číně",
 ];
 
+const deliveryOptions = Object.keys(DELIVERY_CHECKOUTS) as DeliveryOption[];
+const formatPrice = (amount: number) => `${amount.toLocaleString("cs-CZ")} Kč`;
+
 const PricingSection = () => {
-  const [deliveryRegion, setDeliveryRegion] = useState<DeliveryRegion>("CZ");
-  const checkout = DELIVERY_CHECKOUTS[deliveryRegion];
+  const [deliveryOption, setDeliveryOption] = useState<DeliveryOption>("CZ_STANDARD");
+  const checkout = DELIVERY_CHECKOUTS[deliveryOption];
   return (
     <section id="balicek" className="py-20 md:py-28 bg-secondary/50">
       <div className="container">
@@ -56,7 +59,7 @@ const PricingSection = () => {
                 </span>
               </div>
               <p className="mt-2 text-sm sm:text-base text-muted-foreground">
-                Jedna platba za know-how, koordinaci a překlad agenturou. Zvolte zemi doručení; konkrétní způsob dopravy potvrdíte při platbě.
+                Cena balíčku bez dopravy. Zahrnuje průvodce, koordinaci a překlad agenturou.
               </p>
 
               {/* Divider */}
@@ -74,23 +77,6 @@ const PricingSection = () => {
                 ))}
               </ul>
 
-              <div className="mt-8 rounded-xl bg-secondary/60 p-4 text-sm text-foreground">
-                <h4 className="font-semibold mb-3">Doručení a celková cena</h4>
-                <table className="w-full text-left">
-                  <caption className="sr-only">Cena služby včetně zvoleného doručení</caption>
-                  <thead>
-                    <tr className="border-b border-border">
-                      <th scope="col" className="pb-2 font-medium">Doručení</th>
-                      <th scope="col" className="pb-2 text-right font-medium">Celkem</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr><td className="pt-3">Po Číně (+ 0 Kč)</td><td className="pt-3 text-right whitespace-nowrap">1 399 Kč</td></tr>
-                    <tr><td className="pt-3">ČR standard (+ 1 190 Kč)</td><td className="pt-3 text-right whitespace-nowrap">2 589 Kč</td></tr>
-                    <tr><td className="pt-3">ČR expres (+ 1 780 Kč)</td><td className="pt-3 text-right whitespace-nowrap">3 179 Kč</td></tr>
-                  </tbody>
-                </table>
-              </div>
               <p className="mt-6 text-sm text-muted-foreground leading-relaxed">
                 Platbu za balíček přijímá Čína Solo a z ní hradí překlad agentuře.
                 Skeny dokladů posíláte přímo agentuře. Podání žádosti, vydání
@@ -104,36 +90,40 @@ const PricingSection = () => {
               </p>
 
               <fieldset className="mt-8">
-                <legend className="font-semibold text-foreground mb-3">Kam má překlad dorazit?</legend>
-                <div className="grid gap-3">
-                  <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border p-4">
-                    <input type="radio" name="delivery-region" value="CZ" checked={deliveryRegion === "CZ"}
-                      onChange={() => setDeliveryRegion("CZ")} className="mt-1" />
-                    <span className="text-sm"><strong>Doručení do ČR</strong>
-                      <span className="block mt-1 text-muted-foreground">Standardní nebo expresní doprava na českou adresu.</span></span>
-                  </label>
-                  <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-border p-4">
-                    <input type="radio" name="delivery-region" value="CN" checked={deliveryRegion === "CN"}
-                      onChange={() => setDeliveryRegion("CN")} className="mt-1" />
-                    <span className="text-sm"><strong>Doručení v Číně</strong>
-                      <span className="block mt-1 text-muted-foreground">Doprava zdarma na čínskou adresu, například do hotelu.</span></span>
-                  </label>
+                <legend className="mb-1 font-semibold text-foreground">Vyberte doručení</legend>
+                <p className="mb-3 text-sm text-muted-foreground">Ceny vpravo zahrnují balíček i dopravu.</p>
+                <div className="grid gap-2">
+                  {deliveryOptions.map(option => {
+                    const { label, shippingCzk } = DELIVERY_CHECKOUTS[option];
+                    return (
+                      <label key={option} className="grid cursor-pointer grid-cols-[auto_1fr_auto] items-start gap-3 rounded-xl border border-border px-3 py-3 hover:bg-muted/50 has-[:checked]:border-primary has-[:checked]:bg-muted/70 sm:px-4">
+                        <input type="radio" name="delivery-option" value={option} checked={deliveryOption === option}
+                          onChange={() => setDeliveryOption(option)} className="mt-0.5 size-4 accent-primary" />
+                        <span className="text-sm">
+                          <strong className="font-semibold">{label}</strong>
+                          <span className="mt-0.5 block text-muted-foreground">
+                            {shippingCzk ? `Doprava ${formatPrice(shippingCzk)}` : "Doprava zdarma"}
+                          </span>
+                        </span>
+                        <span className="whitespace-nowrap text-sm font-semibold tabular-nums">{formatPrice(SERVICE_PRICE_CZK + shippingCzk)}</span>
+                      </label>
+                    );
+                  })}
                 </div>
               </fieldset>
-              <p className="mt-4 text-sm font-semibold text-foreground" aria-live="polite">
-                {deliveryRegion === "CZ" ? "Celkem od " : "Celkem "}
-                {checkout.minimumTotalCzk.toLocaleString("cs-CZ")} Kč
-                {deliveryRegion === "CZ" ? " včetně standardní dopravy." : " včetně dopravy po Číně."}
+              <p className="mt-5 flex items-baseline justify-between gap-3 text-sm text-foreground" role="status">
+                <span>Celkem včetně dopravy</span>
+                <strong className="whitespace-nowrap text-xl tabular-nums">{formatPrice(SERVICE_PRICE_CZK + checkout.shippingCzk)}</strong>
               </p>
 
               {/* CTA */}
               <Button
                 variant="action"
                 size="xl"
-                className="w-full mt-10"
+                className="mt-4 w-full"
                 asChild
               >
-                <a href={checkout.url}>Objednat balíček</a>
+                <a href={checkout.url}>Pokračovat k platbě</a>
               </Button>
 
               {/* Trust */}
