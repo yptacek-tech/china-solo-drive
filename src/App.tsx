@@ -9,9 +9,10 @@ import CookieBanner from "./components/CookieBanner";
 import AnalyticsLoader from "./components/AnalyticsLoader";
 import ScrollToTop from "./components/ScrollToTop";
 import { CookieConsentProvider } from "@/hooks/useCookieConsent";
+import { drivingGuidePath } from "@/lib/drivingGuide";
+import HowToDrive from "./pages/HowToDrive";
 
 // Lazy load non-critical pages
-const HowToDrive = lazy(() => import("./pages/HowToDrive"));
 const Terms = lazy(() => import("./pages/Terms"));
 const Privacy = lazy(() => import("./pages/Privacy"));
 const Kontakt = lazy(() => import("./pages/Kontakt"));
@@ -39,7 +40,7 @@ const App = () => (
         <Suspense fallback={<PageLoader />}>
           <Routes>
             <Route path="/" element={<Index />} />
-            <Route path="/jak-ridit-v-cine" element={<HowToDrive />} />
+            <Route path={drivingGuidePath} element={<HowToDrive />} />
             <Route path="/obchodni-podminky" element={<Terms />} />
             <Route path="/ochrana-osobnich-udaju" element={<Privacy />} />
             <Route path="/kontakt" element={<Kontakt />} />
