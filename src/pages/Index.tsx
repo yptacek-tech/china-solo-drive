@@ -46,6 +46,7 @@ const Index = () => {
       <SEO
         title="Průvodce řízením v Číně a koordinace překladu | Čína Solo"
         description={SERVICE_DESCRIPTION}
+        canonical="https://cinasolo.cz/"
         schema={[serviceSchema, faqSchema]}
       />
       <Navbar />
