@@ -53,7 +53,7 @@ const en: typeof cs = {
   success: {
     title: "Next steps for your order | Čína Solo",
     heading: "Thank you",
-    lead: "As soon as your payment goes through, we will email you the guide and the agency's contact.",
+    lead: "As soon as your payment goes through, we will email you the guide and the agency's contact details.",
     nextHeading: "What happens next?",
     steps: [
       "Wait for our email. If it doesn't arrive, check your spam folder or write to kontakt@cinasolo.cz.",

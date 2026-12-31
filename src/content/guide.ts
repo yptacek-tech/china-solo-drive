@@ -54,13 +54,13 @@ const cs = {
 
 const en: typeof cs = {
   title: "How to prepare for driving in China | Čína Solo",
-  description: "Licence translation, the documents you need and where to apply for a temporary driving permit. Based on the official instructions for Beijing.",
+  description: "Licence translation, the documents you need and where to apply for a provisional driving permit. Based on the official instructions for Beijing.",
   back: "Back to home",
   heading: "How to prepare for driving in China",
-  lead: "To drive a rental car in China with a Czech or other foreign licence, you generally need a local permit. For a short stay, Beijing's instructions let you apply for a provisional driving permit. A translation of your driving licence is one of the documents you need for the application.",
+  lead: "You generally can't rent and drive a car in China on a foreign licence alone. You need a local permit. For a short trip, you apply for a provisional Chinese driving permit, and your application must include a translation of your licence.",
   start: {
     heading: "Start with where you will apply",
-    text: "You apply for a permit to drive a rental car in the city where the rental company is based. Before you order a translation, check whose translations the office there accepts, what other documents it wants and when it is open. Below we describe the procedure in Beijing. Other cities may do things differently.",
+    text: "You apply for a permit to drive a rental car in the city where the rental company is based. Before you order a translation, check whose translations the office there accepts, what other documents it wants and when it is open. The procedure below is for Beijing. Other cities may do things differently.",
     link: "Official instructions for the provisional permit in Beijing",
     checked: "Checked on",
     checkedDate: "30 December 2026",
@@ -71,15 +71,15 @@ const en: typeof cs = {
       heading: "Which permit you need",
       list: [],
       paragraphs: [
-        "For a short stay, a provisional Chinese driving permit is what you need. Carry it with your own licence and its translation whenever you drive. Neither the licence nor the translation replaces it.",
+        "For a short stay, you need a provisional Chinese driving permit. Carry it with your own licence and its translation whenever you drive. Neither the licence nor the translation replaces it.",
         "In Beijing it is valid for three months. If you are allowed to stay longer, it can match your stay, up to one year at most. If your licence is from a country that has an agreement with China, such as France or Serbia, check which rules apply to you.",
         "You can rent a car with a manual gearbox (Chinese category C1) or an automatic (C2). For other vehicles or a long-term stay, ask the office directly.",
       ],
     },
     {
-      heading: "Documents required by the Beijing office",
+      heading: "What the Beijing office asks for",
       list: [
-        "A valid entry document, usually your passport, and proof that you are allowed to stay. The instructions also cover visa-free entry.",
+        "A valid passport and proof that you are allowed to stay. The instructions also cover visa-free entry.",
         "Your driving licence and, if it is not in Chinese, a Chinese translation from a translation agency or a notarised translation.",
         "Two recent one-inch colour photos, taken from the front, without a hat and against a plain white background.",
         "You don't need a medical certificate if you apply for a car or a motorcycle.",
@@ -92,8 +92,8 @@ const en: typeof cs = {
       heading: "Visiting the office, time and fee",
       list: [],
       paragraphs: [
-        "Beijing's instructions list the Vehicle Administration Office and its branches, the desks at Beijing Capital Airport (Terminal 3) and Daxing Airport, and the Beijing Government Service Center. Check that the desk is open before you go.",
-        "The office has three working days to process your application, so don't count on getting the permit while you wait. Before it is issued, there is a briefing on Chinese traffic rules. The fee is 10 yuan, and you pay it directly at the office.",
+        "In Beijing you can apply at the Vehicle Administration Office and its branches, at Capital Airport (Terminal 3), at Daxing Airport and at the Beijing Government Service Center. Check that the desk is open before you go.",
+        "The office has three working days to process your application, so don't count on getting the permit while you wait. Before you get it, you go through a briefing on Chinese traffic rules. The fee is 10 yuan, and you pay it directly at the office.",
       ],
     },
   ],

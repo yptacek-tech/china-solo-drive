@@ -151,44 +151,44 @@ const en: typeof cs = {
     imageAlt: "Mountain road in China",
     heading: "Want to drive",
     headingAccent: "in China?",
-    lead: "Your own licence or an international permit is not enough there. You need a provisional Chinese driving permit, and to apply for it you need a translation of your licence. We order the translation from a Chinese agency and arrange delivery. You also get a guide.",
+    lead: "A foreign licence or an international driving permit is generally not enough there. You need a provisional Chinese driving permit, and you need a translation of your licence to apply for it. We order the translation from a Chinese agency and have it delivered to you. You also get a guide.",
     note: "The package costs 1,399 CZK, or from 2,589 CZK with delivery to the Czech Republic.",
     cta: "See the package and price",
   },
   warning: {
     strong: "The translation alone is not enough to drive.",
-    text: "The permit is issued by a Chinese office and you apply for it yourself. Not sure your city will accept the translation? Write to us before you order.",
+    text: "A Chinese vehicle office issues the permit, and you apply for it yourself. Not sure if the office in your city will accept the translation? Write to us before you order.",
   },
   howItWorks: {
     heading: "How does it work?",
     steps: [
       {
         title: "You order and pay",
-        description: "Choose your delivery and pay by card. You pay nothing more to the agency.",
+        description: "Choose your delivery and pay by card. You don't pay the agency anything extra.",
       },
       {
         title: "You send your documents to the agency",
         description:
-          "We email you the agency's contact and instructions. You send the scans straight to the agency; we don't see them. The translation is usually ready in 1–3 working days.",
+          "We email you the agency's contact details and instructions. You send the scans straight to the agency, so we never see them. The translation is usually ready in 1–3 working days.",
       },
       {
         title: "Your translation arrives",
         description:
-          "In the Czech Republic or at an address in China. You then use it to apply for the permit at a Chinese office. The guide shows you how.",
+          "We have it sent to the Czech Republic or to an address in China. You then take it to a Chinese vehicle office and apply for the permit. The guide shows you how.",
       },
     ],
   },
   pricing: {
     heading: "What you get and what it costs",
     name: "Guide and translation service",
-    priceNote: "Without delivery. The total for your delivery option is shown below.",
+    priceNote: "Without delivery. You can see the total for each delivery option below.",
     features: [
       "A guide: what to prepare and how to apply for the permit",
       "Translation of your licence by a Chinese agency, including your vehicle categories",
       "We handle the order and the payment to the agency for you",
       "We arrange delivery to the Czech Republic or to an address in China",
     ],
-    payment: "The price does not include the application or the official fee, which is 10 yuan in Beijing.",
+    payment: "The price does not include applying for the permit or the official fee, which is 10 yuan in Beijing.",
     readFirst: "Before you order, please read the",
     termsLink: "terms",
     and: "and the",
@@ -214,10 +214,10 @@ const en: typeof cs = {
     secure: "Card payment through Stripe",
   },
   support: {
-    heading: "Who runs this",
+    heading: "Who is behind Čína Solo",
     paragraphs: [
-      "My name is Jan Ptáček and I run Čína Solo. I know driving in China from my own trips, for example to a more remote part of the Great Wall and around Qinghai province.",
-      "If you have a question or a problem with your order, write directly to me at {email}. Just please don't send me scans of your documents. You can read how I handle complaints and cancellations in the {terms}.",
+      "My name is Jan Ptáček and I run Čína Solo. I have driven in China myself, for example to a more remote part of the Great Wall and around Qinghai province.",
+      "If you have a question or a problem with your order, write to me directly at {email}. Please just don't send me scans of your documents. The {terms} explain how I handle complaints and cancellations.",
     ],
     termsLink: "terms",
     details: "Business ID (IČO) 24398489 · Nad Okrouhlíkem 2372/14, 182 00 Prague, Czech Republic",
@@ -226,24 +226,24 @@ const en: typeof cs = {
     heading: "Frequently asked questions",
     items: [
       {
-        question: "Is my own licence or an international permit enough?",
+        question: "Is my own licence or an international driving permit enough?",
         answer:
-          "No. In mainland China you need a provisional Chinese driving permit. The local office issues it, and you attach a translation of your licence to the application. The whole procedure is described for free on the Driving in China page.",
+          "Generally not. In mainland China you need a provisional Chinese driving permit. The local vehicle office issues it, and your application must include a translation of your licence. A few countries, such as France and Serbia, have agreements with China, so other rules may apply there. You can read the whole procedure for free on the Driving in China page.",
       },
       {
         question: "What am I paying you for?",
         answer:
-          "For the guide, for the translation by a Chinese agency and for handling the order. The permit is issued by the office, and you pay its fee there directly.",
+          "For the guide, the translation by a Chinese agency and our work in handling the order. The vehicle office issues the permit, and you pay its fee there.",
       },
       {
         question: "Who does the translation, and who issues the permit?",
         answer:
-          "The translation is done by an agency in China that we work with. We are happy to send you details about it before you order; just write to kontakt@cinasolo.cz. You apply for the permit yourself at a Chinese office. We don't represent you there.",
+          "An agency in China that we work with does the translation. If you want to know more about it before you order, write to kontakt@cinasolo.cz. You apply for the permit yourself at a Chinese vehicle office. We don't represent you there.",
       },
       {
         question: "Will you see my passport or driving licence?",
         answer:
-          "No. You send the scans straight to the agency, and we give you its contact after you pay. We only have your order details, mainly your name, contact and delivery address. Your card number is processed by Stripe.",
+          "No. You send the scans straight to the agency, and we give you its contact details after you pay. We only have your order details, mainly your name, contact details and delivery address. Stripe processes your card number.",
       },
       {
         question: "How much will I pay in total?",
@@ -253,22 +253,22 @@ const en: typeof cs = {
       {
         question: "How long does it take?",
         answer:
-          "The translation is usually ready 1–3 working days after the agency receives all your documents. Including the translation, allow up to 6 days within China, up to 10 days by express to the Czech Republic and up to 18 days by standard delivery. Parcels can be held up on the way or at customs, so order at least 3 weeks before you fly.",
+          "The translation is usually ready 1–3 working days after the agency receives all your documents. Including the translation, allow up to 6 days within China, up to 10 days to the Czech Republic with express delivery and up to 18 days with standard delivery. Parcels can be held up on the way or at customs, so order at least 3 weeks before you fly.",
       },
       {
         question: "Does the translation guarantee that I get the permit?",
         answer:
-          "No. The office decides, and requirements for the translation can differ from city to city. Before you order, check them with the office or write to us and tell us where you will apply.",
+          "No. The office decides, and the requirements for translations can differ from city to city. Before you order, check with the office, or write to us and tell us where you will apply.",
       },
       {
         question: "What if the translation has a mistake or my parcel doesn't arrive?",
         answer:
-          "Write to kontakt@cinasolo.cz and include your order number. We will take up a mistake with the agency and a lost parcel with the carrier. The terms explain when you are entitled to a refund.",
+          "Write to kontakt@cinasolo.cz and include your order number. We will sort out a mistake with the agency and a lost parcel with the carrier. The terms explain when you are entitled to a refund.",
       },
       {
         question: "Can I arrange the translation without you?",
         answer:
-          "Yes. You need an agency whose translation your office accepts. With us, you pay for not having to find one and deal with it yourself.",
+          "Yes. You need an agency whose translation your office accepts. What you pay us for is not having to find one and deal with it yourself.",
       },
     ],
   },
