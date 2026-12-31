@@ -44,7 +44,7 @@ const Navbar = () => {
       hrefLang={other}
       aria-label={switchTo.label}
       onClick={() => setIsMobileMenuOpen(false)}
-      className="p-2 text-sm font-medium text-muted-foreground transition-colors hover:text-action"
+      className="p-2 md:-ml-3 md:-mr-2 text-sm font-medium text-muted-foreground transition-colors hover:text-action"
     >
       {switchTo.short}
     </Link>
@@ -69,7 +69,7 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-5 lg:gap-8">
             {navLinks.map((link) => (
               link.isRoute ? (
                 <Link
