@@ -8,7 +8,7 @@ const cs = {
     heading: "Doklady jdou přímo agentuře",
     paragraphs: [
       "Čína Solo nevyžaduje ani nearchivuje skeny pasu a řidičského průkazu. Pro překlad je zasíláte přímo agentuře v Číně na kontakt uvedený v instrukcích. Na kontakt@cinasolo.cz je neposílejte. Před odesláním si ověřte příjemce a jeho informace o zpracování údajů.",
-      "Odlišné jsou kontaktní a objednávkové údaje: ty potřebujeme pro komunikaci, úhradu agentury a koordinaci dopravy. Tvrzení, že nezpracováváme vůbec žádné osobní údaje, by proto nebylo přesné.",
+      "Kontaktní údaje a údaje k objednávce zpracováváme, protože je potřebujeme pro komunikaci s vámi, platbu agentuře a domluvu dopravy.",
     ],
   },
   controller: {
@@ -22,7 +22,7 @@ const cs = {
     items: [
       { label: "Objednávka a komunikace:", text: "jméno, e-mail, telefon, fakturační a doručovací údaje, číslo objednávky, její stav a obsah běžné komunikace. Účelem je plnění smlouvy, vyřízení dotazů a koordinace s agenturou." },
       { label: "Platba:", text: "Stripe zpracovává platební kartu; Čína Solo má informace o objednávce a výsledku platby, nikoli celé číslo karty. Nezbytné účetní údaje uchováváme podle zákonných povinností." },
-      { label: "Analytika a reklama:", text: "pouze při udělení odpovídajícího souhlasu se zapnou Google Analytics nebo Google Ads a Meta Pixel. Mohou zpracovávat online identifikátory, technické údaje zařízení a návštěvy stránek. Neoznačujeme je za automaticky anonymní data." },
+      { label: "Analytika a reklama:", text: "pouze při udělení odpovídajícího souhlasu se zapnou Google Analytics nebo Google Ads a Meta Pixel. Mohou zpracovávat online identifikátory, technické údaje zařízení a návštěvy stránek." },
     ],
   },
   recipients: {
@@ -35,7 +35,7 @@ const cs = {
   },
   cookies: {
     heading: "Volitelné cookies jsou ve výchozím stavu vypnuté",
-    text: "Analytiku a reklamní měření volíte samostatně. Odmítnutí nebrání používání webu ani objednávce. Starší souhlas z předchozí verze lišty nepřebíráme.",
+    text: "Analytiku a reklamní měření volíte samostatně. Odmítnutí nebrání používání webu ani objednávce.",
     tableCaption: "Přehled použitých úložišť a cookies",
     columns: ["Nástroj", "Účel", "Volba / doba"],
     rows: [
@@ -60,7 +60,7 @@ const cs = {
     ],
   },
   authority: "Úřadu pro ochranu osobních údajů",
-  updated: "Aktualizováno 14. listopadu 2026.",
+  updated: "Aktualizováno 31. prosince 2026.",
 };
 
 const en: typeof cs = {
@@ -70,7 +70,7 @@ const en: typeof cs = {
     heading: "Your documents go straight to the agency",
     paragraphs: [
       "Čína Solo does not ask for or keep scans of your passport and driving licence. You send them for translation directly to the agency in China, using the contact in your instructions. Please don't send them to kontakt@cinasolo.cz. Before you send them, check the recipient and how they handle your data.",
-      "Contact and order details are different. We need them to communicate with you, pay the agency and arrange delivery, so we do process this personal data.",
+      "We do process your contact and order details, because we need them to communicate with you, pay the agency and arrange delivery.",
     ],
   },
   controller: {
@@ -84,7 +84,7 @@ const en: typeof cs = {
     items: [
       { label: "Orders and communication:", text: "name, email, phone, billing and delivery details, order number and status, and the content of ordinary correspondence. We use these to fulfil the contract, answer your questions and coordinate with the agency." },
       { label: "Payment:", text: "Stripe processes your payment card. Čína Solo sees the order and the result of the payment, not the full card number. We keep the necessary accounting records as the law requires." },
-      { label: "Analytics and advertising:", text: "Google Analytics, or Google Ads and Meta Pixel, are switched on only if you give the relevant consent. They may process online identifiers, technical data about your device and the pages you visit. This data is not necessarily anonymous." },
+      { label: "Analytics and advertising:", text: "Google Analytics, or Google Ads and Meta Pixel, are switched on only if you give the relevant consent. They may process online identifiers, technical data about your device and the pages you visit." },
     ],
   },
   recipients: {
@@ -97,7 +97,7 @@ const en: typeof cs = {
   },
   cookies: {
     heading: "Optional cookies are off by default",
-    text: "You choose analytics and advertising measurement separately. If you refuse, you can still use the website and place an order. We do not carry over consent given in an earlier version of the cookie bar.",
+    text: "You choose analytics and advertising measurement separately. If you refuse, you can still use the website and place an order.",
     tableCaption: "Overview of the storage and cookies we use",
     columns: ["Tool", "Purpose", "Choice / duration"],
     rows: [
@@ -122,7 +122,7 @@ const en: typeof cs = {
     ],
   },
   authority: "Czech Office for Personal Data Protection",
-  updated: "Updated 14 November 2026.",
+  updated: "Updated 31 December 2026.",
 };
 
 export const privacy: Record<Language, typeof cs> = { cs, en };

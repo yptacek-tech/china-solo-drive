@@ -1,60 +1,58 @@
 import type { Language } from "@/lib/i18n";
 import type { DeliveryOption } from "@/lib/stripe";
 
+/** `{email}` and `{terms}` in `support` become links on the page. */
 const cs = {
-  title: "Průvodce řízením v Číně a koordinace překladu | Čína Solo",
+  title: "Řízení v Číně: průvodce a překlad řidičáku | Čína Solo",
   service: {
-    name: "Průvodce řízením v Číně a koordinace překladu",
+    name: "Průvodce řízením v Číně a zajištění překladu řidičského průkazu",
     description:
-      "Praktický průvodce a koordinace objednávky, platby a doručení překladu od čínské agentury. Doklady posíláte přímo agentuře. Řidičské oprávnění vydává čínský úřad.",
-    type: "Informační průvodce a koordinace překladu",
-    offer: "Know-how, koordinace a náklady na překlad agenturou; doprava dle zvolené varianty.",
+      "Chcete v Číně řídit? Zajistíme vám překlad řidičáku od čínské agentury i s doručením a dostanete průvodce v češtině. Oprávnění k řízení vydává čínský úřad.",
+    type: "Průvodce a zajištění překladu",
+    offer: "Průvodce a překlad řidičského průkazu od čínské agentury. Doprava se platí podle zvoleného doručení.",
   },
   hero: {
     imageAlt: "Horská silnice v Číně",
-    heading: "Připravte se na řízení",
-    headingAccent: "v Číně.",
-    lead: "Dostanete praktického průvodce a pomoc s objednávkou překladu. Vy zaplatíte jednou, my uhradíme překlad čínské agentuře a domluvíme jeho doručení. Skeny dokladů posíláte přímo agentuře.",
-    note: "Čína Solo poskytuje know-how a koordinaci. Překlad vyhotovuje agentura; žádost o řidičské oprávnění si vyřídíte u čínského úřadu. Samotný překlad k řízení neopravňuje.",
+    heading: "Chcete řídit",
+    headingAccent: "v Číně?",
+    lead: "Český ani mezinárodní řidičák tam nestačí. Potřebujete dočasné čínské řidičské oprávnění a k žádosti o něj překlad svého řidičáku. Ten vám objednáme u čínské agentury a domluvíme doručení. K tomu dostanete průvodce v češtině.",
+    note: "Balíček stojí 1 399 Kč, s doručením do Česka od 2 589 Kč.",
     cta: "Zobrazit balíček a cenu",
   },
   warning: {
-    strong: "Překlad není povolení k řízení.",
-    text: "O přijetí překladu a vydání oprávnění rozhoduje příslušný čínský úřad. Před objednávkou si u něj ověřte aktuální požadavky.",
+    strong: "Samotný překlad k řízení nestačí.",
+    text: "Oprávnění vydává čínský úřad a žádáte o něj sami. Nevíte, jestli překlad ve vašem městě uznají? Napište nám ještě před objednávkou.",
   },
   howItWorks: {
     heading: "Jak to funguje?",
-    lead: "My řešíme komunikaci a platbu, agentura překládá, vy máte své doklady pod kontrolou.",
     steps: [
       {
-        title: "Jedna objednávka a platba",
-        description:
-          "Vyberete doručení a zaplatíte balíček. Zahrnuje průvodce, koordinaci a náklady na překlad. Platbu agentuře a domluvu objednávky vyřídíme za vás.",
+        title: "Objednáte a zaplatíte",
+        description: "Vyberete doručení a zaplatíte kartou. Agentuře už nic neplatíte.",
       },
       {
-        title: "Agentura vyhotoví překlad",
+        title: "Pošlete doklady agentuře",
         description:
-          "Dostanete kontakt a instrukce. Skeny potřebných dokladů pošlete přímo agentuře, která překlad vyhotoví. Čína Solo jejich kopie nevyžaduje; řešíme stav objednávky.",
+          "E-mailem od nás dostanete kontakt a pokyny. Skeny posíláte rovnou agentuře, my je nevidíme. Překlad bývá hotový za 1–3 pracovní dny.",
       },
       {
-        title: "Překlad vám dorazí",
+        title: "Překlad vám přijde",
         description:
-          "Koordinujeme doručení na vybranou adresu. S průvodcem se připravíte na osobní návštěvu úřadu, kde podáte vlastní žádost. O vydání oprávnění rozhoduje úřad.",
+          "Do Česka nebo na adresu v Číně. S ním pak na čínském úřadě požádáte o oprávnění. Jak na to, najdete v průvodci.",
       },
     ],
   },
   pricing: {
-    heading: "Co si objednáváte?",
-    name: "Průvodce a koordinace překladu",
-    priceNote: "Cena balíčku bez dopravy. Zahrnuje průvodce, koordinaci a překlad agenturou.",
+    heading: "Co dostanete a kolik to stojí",
+    name: "Průvodce a zajištění překladu",
+    priceNote: "Bez dopravy. Celkovou cenu uvidíte níže podle doručení.",
     features: [
-      "Praktický průvodce a instrukce pro přípravu na cestu",
-      "Náklady na překlad průkazu a podkladů ke kategoriím oprávnění u čínské agentury",
-      "Komunikace s agenturou a úhrada její práce z vaší platby",
-      "Koordinace doručení do ČR nebo na adresu v Číně",
+      "Průvodce v češtině: co si připravit a jak požádat o oprávnění",
+      "Překlad řidičáku od čínské agentury, včetně skupin, které máte zapsané",
+      "Objednávku a platbu u agentury vyřídíme za vás",
+      "Domluvíme doručení do Česka nebo na adresu v Číně",
     ],
-    payment:
-      "Platbu za balíček přijímá Čína Solo a z ní hradí překlad agentuře. Skeny dokladů posíláte přímo agentuře. Podání žádosti, vydání řidičského oprávnění ani správní poplatky nejsou součástí ceny.",
+    payment: "V ceně není žádost na úřadě ani správní poplatek, který je v Pekingu 10 jüanů.",
     readFirst: "Před objednávkou si přečtěte",
     termsLink: "obchodní podmínky",
     and: "a",
@@ -62,84 +60,79 @@ const cs = {
     /** Shown only where the visitor may expect something the service does not cover. */
     beforeOrder: "",
     deliveryLegend: "Vyberte doručení",
-    deliveryNote: "Ceny vpravo zahrnují balíček i dopravu.",
+    deliveryNote: "Ceny vpravo zahrnují balíček i dopravu. Doba doručení je orientační a počítá se i s překladem.",
     delivery: {
       CZ_STANDARD: "Standardní doručení do ČR",
       CZ_EXPRESS: "Expresní doručení do ČR",
       CN: "Doručení po Číně",
     } as Record<DeliveryOption, string>,
+    deliveryTime: {
+      CZ_STANDARD: "do 18 dnů",
+      CZ_EXPRESS: "do 10 dnů",
+      CN: "do 6 dnů",
+    } as Record<DeliveryOption, string>,
     shipping: "Doprava",
     freeShipping: "Doprava zdarma",
     total: "Celkem včetně dopravy",
     cta: "Pokračovat k platbě",
-    secure: "Bezpečná platba kartou",
+    secure: "Platba kartou přes Stripe",
   },
   support: {
-    heading: "Víte, kdo řeší kterou část",
-    roles: [
-      { title: "Čína Solo", text: "Průvodce, komunikace o objednávce, přijetí platby, úhrada agentury a koordinace dopravy. Provozovatelem je Jan Ptáček, IČO 24398489." },
-      { title: "Čínská agentura", text: "Přebírá podklady přímo od vás a vyhotovuje překlad. Skeny pasu a průkazu nepřeposíláte přes Čína Solo." },
-      { title: "Vy a příslušný úřad", text: "Vy podáte vlastní žádost. Úřad posoudí podklady a rozhodne o oprávnění. Překlad ani balíček nejsou povolením k řízení." },
+    heading: "Kdo za tím stojí",
+    paragraphs: [
+      "Jmenuju se Jan Ptáček a provozuju Čínu Solo. Řízení v Číně znám z vlastních cest, třeba na vzdálenější část Velké zdi nebo po provincii Čching-chaj.",
+      "S dotazem nebo problémem s objednávkou pište přímo mně na {email}. Jen mi prosím neposílejte skeny dokladů. Jak řeším reklamace a zrušení objednávky, najdete v {terms}.",
     ],
-    questionHeading: "Dotaz před nákupem nebo problém s objednávkou?",
-    writeTo: "Napište na",
-    questionText:
-      "Podrobnosti o agentuře si můžete vyžádat předem. K dotazům nepřikládejte doklady. U chyby překladu koordinujeme opravu, u nedoručení prověření zásilky.",
-    remedies: "Pravidla nápravy a odstoupení",
+    termsLink: "obchodních podmínkách",
+    details: "IČO 24398489 · Nad Okrouhlíkem 2372/14, 182 00 Praha",
   },
   faq: {
     heading: "Často kladené dotazy",
-    lead: "Odpovědi na nejčastější otázky našich zákazníků",
     items: [
       {
-        question: "Za co u Čína Solo platím?",
+        question: "Stačí mi český nebo mezinárodní řidičák?",
         answer:
-          "Za balíček praktického know-how a koordinace překladu. Dostanete průvodce řízením v Číně a instrukce k dalším krokům. My vyřídíme komunikaci o objednávce, z přijaté částky uhradíme překlad partnerské agentuře v Číně a domluvíme dopravu. Náklady na překlad jsou v ceně balíčku; doprava závisí na zvolené variantě. Neplatíte za vydání řidičského průkazu.",
+          "Ne. V pevninské Číně potřebujete dočasné čínské řidičské oprávnění. Vydává ho místní úřad a k žádosti přikládáte překlad svého řidičáku. Celý postup najdete zdarma na stránce Jak řídit v Číně.",
       },
       {
-        question: "Kdo překládá a kdo vyřizuje řidičské oprávnění?",
+        question: "Za co u vás platím?",
         answer:
-          "Překlad vyhotovuje partnerská překladatelská agentura v Číně. Čína Solo koordinuje objednávku, platbu a doručení a poskytuje informačního průvodce. Žádost o oprávnění podáváte sami čínskému úřadu. Čína Solo není státní úřad, nevydává řidičská oprávnění a nezastupuje vás při jejich vydání.",
+          "Za průvodce, za překlad od čínské agentury a za to, že objednávku vyřídíme. Oprávnění vydává úřad a poplatek platíte přímo jemu.",
       },
       {
-        question: "Komu platím a kdo mi pomůže s objednávkou?",
+        question: "Kdo překlad dělá a kdo vydává oprávnění?",
         answer:
-          "Platbu za balíček přijímá provozovatel Čína Solo Jan Ptáček, IČO 24398489, přes platební bránu Stripe. Z přijaté platby hradí náklady na překlad a zvolenou dopravu agentuře. Dotazy k objednávce a případné problémy řešte přes kontakt@cinasolo.cz. Číslo karty zpracovává Stripe, nikoli Čína Solo.",
+          "Překládá agentura v Číně, se kterou spolupracujeme. Podrobnosti o ní vám rádi pošleme i před objednávkou, stačí napsat na kontakt@cinasolo.cz. O oprávnění žádáte sami na čínském úřadě, v tom vás nezastupujeme.",
       },
       {
-        question: "Uvidí Čína Solo můj pas nebo řidičský průkaz?",
+        question: "Uvidíte můj pas nebo řidičák?",
         answer:
-          "Skeny dokladů nám neposílejte. Podle instrukcí je odešlete přímo agentuře v Číně, která je potřebuje k překladu. Čína Solo je pro vyřízení služby nevyžaduje, nepřekládá a nearchivuje. Pro platbu, komunikaci a doručení pracujeme s kontaktními údaji a stavem objednávky. Neznamená to, že nezpracováváme žádné osobní údaje.",
+          "Ne. Skeny posíláte rovnou agentuře, kontakt na ni od nás dostanete po zaplacení. My máme jen údaje k objednávce, tedy hlavně jméno, kontakt a adresu pro doručení. Číslo karty zpracuje Stripe.",
       },
       {
-        question: "Jak zjistím, komu dokumenty posílám?",
+        question: "Kolik zaplatím celkem?",
         answer:
-          "Před odesláním dokladů obdržíte přímý kontakt na zhotovitele v Číně. Podrobnosti o agentuře a požadavcích na podklady si můžete vyžádat už před objednávkou na kontakt@cinasolo.cz; k dotazu nepřikládejte skeny dokladů. Před odesláním zkontrolujte příjemce a seznam požadovaných podkladů.",
+          "1 399 Kč s doručením po Číně, 2 589 Kč se standardním doručením do Česka nebo 3 179 Kč s expresním. Zvlášť platíte jen správní poplatek na úřadě.",
       },
       {
-        question: "Co zahrnuje cena a co se platí zvlášť?",
+        question: "Jak dlouho to trvá?",
         answer:
-          "Cena 1 399 Kč zahrnuje průvodce, koordinaci a náklady na překlad agenturou. Doručení po Číně je zdarma, standardní doručení do ČR stojí 1 190 Kč a expresní 1 780 Kč. Celkem tedy zaplatíte 1 399 Kč, 2 589 Kč nebo 3 179 Kč podle doručení. Případné správní poplatky hradíte zvlášť přímo čínskému úřadu.",
+          "Překlad bývá hotový 1–3 pracovní dny poté, co agentura dostane všechny doklady. I s překladem počítejte do 6 dnů v Číně, do 10 dnů expresem do Česka a do 18 dnů standardně. Zásilka se může zdržet na cestě nebo na celnici, proto objednávejte aspoň 3 týdny před odletem.",
       },
       {
-        question: "Jak dlouho trvá vyhotovení a doručení?",
+        question: "Mám s překladem oprávnění jisté?",
         answer:
-          "Agentura obvykle vyhotoví překlad za 1–3 pracovní dny od obdržení úplných podkladů. Orientační celková doba včetně překladu je do 6 dnů po Číně, do 18 dnů standardně do ČR a do 10 dnů expresně do ČR. Počítejte s možným zdržením dopravce nebo celního řízení a objednávejte ideálně alespoň 3 týdny před odletem.",
-      },
-      {
-        question: "Zaručuje překlad vydání oprávnění?",
-        answer:
-          "Ne. Překlad je podklad, nikoli řidičské oprávnění. Před objednávkou si u úřadu, kde budete žádat, ověřte jeho aktuální požadavky na překlad, zhotovitele a ostatní doklady. O přijetí podkladů i vydání oprávnění rozhoduje úřad.",
+          "Ne. Rozhoduje úřad a požadavky na překlad se můžou město od města lišit. Než si překlad objednáte, ověřte si je u úřadu nebo nám napište, kde budete žádat.",
       },
       {
         question: "Co když je v překladu chyba nebo zásilka nedorazí?",
         answer:
-          "Napište na kontakt@cinasolo.cz s číslem objednávky a stručným popisem problému, bez kopií dokladů. Pomůžeme zajistit opravu u agentury nebo prověření zásilky. Způsob nápravy a případné vrácení peněz závisí na povaze problému a vašich zákonných právech; podrobnosti najdete v obchodních podmínkách.",
+          "Napište na kontakt@cinasolo.cz a přidejte číslo objednávky. Chybu budeme řešit s agenturou, ztracenou zásilku s dopravcem. Kdy máte nárok na vrácení peněz, najdete v obchodních podmínkách.",
       },
       {
-        question: "Musím si překlad objednat přes Čína Solo?",
+        question: "Můžu si překlad zařídit bez vás?",
         answer:
-          "Ne. Naše pomoc je volitelná. Překlad si můžete obstarat samostatně u zhotovitele, který splňuje požadavky příslušného úřadu. Hodnota balíčku Čína Solo spočívá v praktickém průvodci a koordinaci komunikace, platby a doručení.",
+          "Ano. Potřebujete agenturu, jejíž překlad váš úřad uzná. U nás platíte za to, že ji nemusíte hledat a domlouvat se s ní sami.",
       },
     ],
   },
@@ -148,57 +141,54 @@ const cs = {
 const en: typeof cs = {
   title: "Driving in China: guide and licence translation | Čína Solo",
   service: {
-    name: "Guide to driving in China and translation coordination",
+    name: "Guide to driving in China and driving licence translation service",
     description:
-      "A practical guide, plus help with ordering, paying for and delivering a licence translation from a Chinese agency. You send your documents straight to the agency. The driving permit is issued by the Chinese authorities.",
-    type: "Information guide and translation coordination",
-    offer: "Know-how, coordination and the cost of the agency's translation; delivery depends on the option you choose.",
+      "Want to drive in China? We arrange a translation of your driving licence by a Chinese agency, including delivery, and you get a guide. The driving permit is issued by the Chinese authorities.",
+    type: "Guide and translation arrangement",
+    offer: "A guide and a driving licence translation by a Chinese agency. Delivery is charged by the option you choose.",
   },
   hero: {
     imageAlt: "Mountain road in China",
-    heading: "Get ready to drive",
-    headingAccent: "in China.",
-    lead: "You get a practical guide and help with ordering the translation of your driving licence. You pay once, and we pay the Chinese agency and arrange delivery. You send your document scans straight to the agency.",
-    note: "Čína Solo provides know-how and coordination. The agency does the translation, and you apply for the driving permit yourself at a Chinese vehicle office. The translation alone does not allow you to drive.",
+    heading: "Want to drive",
+    headingAccent: "in China?",
+    lead: "Your own licence or an international permit is not enough there. You need a provisional Chinese driving permit, and to apply for it you need a translation of your licence. We order the translation from a Chinese agency and arrange delivery. You also get a guide.",
+    note: "The package costs 1,399 CZK, or from 2,589 CZK with delivery to the Czech Republic.",
     cta: "See the package and price",
   },
   warning: {
-    strong: "The translation is not a permit to drive.",
-    text: "The Chinese vehicle office decides whether to accept the translation and issue a permit. Check its current requirements before you order.",
+    strong: "The translation alone is not enough to drive.",
+    text: "The permit is issued by a Chinese office and you apply for it yourself. Not sure your city will accept the translation? Write to us before you order.",
   },
   howItWorks: {
     heading: "How does it work?",
-    lead: "We handle the communication and payment, the agency translates, and you stay in control of your documents.",
     steps: [
       {
-        title: "One order, one payment",
-        description:
-          "Choose your delivery and pay for the package. It covers the guide, the coordination and the cost of the translation. We place the order with the agency and pay them for you.",
+        title: "You order and pay",
+        description: "Choose your delivery and pay by card. You pay nothing more to the agency.",
       },
       {
-        title: "The agency translates",
+        title: "You send your documents to the agency",
         description:
-          "We send you the agency's contact and instructions. You send the scans straight to the agency, which does the translation. We don't ask for copies; we only follow the status of your order.",
+          "We email you the agency's contact and instructions. You send the scans straight to the agency; we don't see them. The translation is usually ready in 1–3 working days.",
       },
       {
         title: "Your translation arrives",
         description:
-          "We arrange delivery to the address you chose. The guide prepares you for your visit to the vehicle office, where you apply in person. The office decides whether to issue the permit.",
+          "In the Czech Republic or at an address in China. You then use it to apply for the permit at a Chinese office. The guide shows you how.",
       },
     ],
   },
   pricing: {
-    heading: "What are you ordering?",
-    name: "Guide and translation coordination",
-    priceNote: "Package price without delivery. Includes the guide, coordination and the agency's translation.",
+    heading: "What you get and what it costs",
+    name: "Guide and translation service",
+    priceNote: "Without delivery. The total for your delivery option is shown below.",
     features: [
-      "A practical guide and instructions to prepare for your trip",
-      "Translation of your licence and its vehicle categories by a Chinese agency",
-      "Communication with the agency, and its fee paid from your payment",
-      "Delivery arranged to the Czech Republic or to an address in China",
+      "A guide: what to prepare and how to apply for the permit",
+      "Translation of your licence by a Chinese agency, including your vehicle categories",
+      "We handle the order and the payment to the agency for you",
+      "We arrange delivery to the Czech Republic or to an address in China",
     ],
-    payment:
-      "Čína Solo takes the payment for the package and pays the agency from it. You send your document scans straight to the agency. The permit application, the permit itself and official fees are not included in the price.",
+    payment: "The price does not include the application or the official fee, which is 10 yuan in Beijing.",
     readFirst: "Before you order, please read the",
     termsLink: "terms",
     and: "and the",
@@ -206,84 +196,79 @@ const en: typeof cs = {
     beforeOrder:
       "We deliver only to the Czech Republic and within China. If your licence was not issued in the Czech Republic, email us before you order.",
     deliveryLegend: "Choose your delivery",
-    deliveryNote: "Prices on the right include the package and delivery.",
+    deliveryNote: "Prices on the right include the package and delivery. Delivery times are estimates and include the translation.",
     delivery: {
       CZ_STANDARD: "Standard delivery to the Czech Republic",
       CZ_EXPRESS: "Express delivery to the Czech Republic",
       CN: "Delivery within China",
     },
+    deliveryTime: {
+      CZ_STANDARD: "up to 18 days",
+      CZ_EXPRESS: "up to 10 days",
+      CN: "up to 6 days",
+    },
     shipping: "Delivery",
     freeShipping: "Free delivery",
     total: "Total including delivery",
     cta: "Continue to payment",
-    secure: "Secure card payment",
+    secure: "Card payment through Stripe",
   },
   support: {
-    heading: "Who does what",
-    roles: [
-      { title: "Čína Solo", text: "The guide, communication about your order, taking your payment, paying the agency and arranging delivery. Run by Jan Ptáček, business ID (IČO) 24398489." },
-      { title: "The Chinese agency", text: "Receives your documents directly from you and does the translation. Scans of your passport and licence never go through Čína Solo." },
-      { title: "You and the vehicle office", text: "You submit your own application. The office reviews your documents and decides on the permit. Neither the translation nor the package is a permit to drive." },
+    heading: "Who runs this",
+    paragraphs: [
+      "My name is Jan Ptáček and I run Čína Solo. I know driving in China from my own trips, for example to a more remote part of the Great Wall and around Qinghai province.",
+      "If you have a question or a problem with your order, write directly to me at {email}. Just please don't send me scans of your documents. You can read how I handle complaints and cancellations in the {terms}.",
     ],
-    questionHeading: "A question before you buy, or a problem with an order?",
-    writeTo: "Write to",
-    questionText:
-      "You can ask for details about the agency in advance. Please don't attach any documents. If there is a mistake in the translation, we arrange a correction. If your parcel doesn't arrive, we have it traced.",
-    remedies: "Complaints and withdrawal",
+    termsLink: "terms",
+    details: "Business ID (IČO) 24398489 · Nad Okrouhlíkem 2372/14, 182 00 Prague, Czech Republic",
   },
   faq: {
     heading: "Frequently asked questions",
-    lead: "Answers to what our customers ask most",
     items: [
       {
-        question: "What am I paying Čína Solo for?",
+        question: "Is my own licence or an international permit enough?",
         answer:
-          "For a package of practical know-how and translation coordination. You get a guide to driving in China and instructions for the next steps. We handle the communication about your order, pay our partner agency in China for the translation out of your payment, and arrange delivery. The cost of the translation is included in the package price; delivery depends on the option you choose. You are not paying for a driving licence to be issued.",
+          "No. In mainland China you need a provisional Chinese driving permit. The local office issues it, and you attach a translation of your licence to the application. The whole procedure is described for free on the Driving in China page.",
       },
       {
-        question: "Who does the translation, and who handles the driving permit?",
+        question: "What am I paying you for?",
         answer:
-          "The translation is done by our partner translation agency in China. Čína Solo coordinates the order, payment and delivery and provides the guide. You apply for the permit yourself at a Chinese vehicle office. Čína Solo is not a government office, does not issue driving permits and does not represent you in the application.",
+          "For the guide, for the translation by a Chinese agency and for handling the order. The permit is issued by the office, and you pay its fee there directly.",
       },
       {
-        question: "Who do I pay, and who helps me with my order?",
+        question: "Who does the translation, and who issues the permit?",
         answer:
-          "You pay Jan Ptáček, who runs Čína Solo (business ID/IČO 24398489), through the Stripe payment gateway. Your payment covers the agency's translation and the delivery you chose. If you have a question or a problem with your order, write to kontakt@cinasolo.cz. Your card number is processed by Stripe, not by Čína Solo.",
+          "The translation is done by an agency in China that we work with. We are happy to send you details about it before you order; just write to kontakt@cinasolo.cz. You apply for the permit yourself at a Chinese office. We don't represent you there.",
       },
       {
-        question: "Will Čína Solo see my passport or driving licence?",
+        question: "Will you see my passport or driving licence?",
         answer:
-          "Please don't send us scans of your documents. Follow the instructions and send them straight to the agency in China, which needs them for the translation. Čína Solo does not need them, translate them or keep them. We do work with your contact details and order status to handle payment, communication and delivery, so we do process some personal data.",
+          "No. You send the scans straight to the agency, and we give you its contact after you pay. We only have your order details, mainly your name, contact and delivery address. Your card number is processed by Stripe.",
       },
       {
-        question: "How do I know who I'm sending my documents to?",
+        question: "How much will I pay in total?",
         answer:
-          "You get the translator's direct contact in China before you send anything. You can also ask us about the agency and the documents it needs before you order, at kontakt@cinasolo.cz; please don't attach scans to your question. Before you send your documents, check the recipient and the list of what is required.",
+          "1,399 CZK with delivery within China, 2,589 CZK with standard delivery to the Czech Republic or 3,179 CZK with express delivery. The only extra is the official fee at the office.",
       },
       {
-        question: "What does the price include, and what is extra?",
+        question: "How long does it take?",
         answer:
-          "The price of 1,399 CZK covers the guide, the coordination and the agency's translation. Delivery within China is free, standard delivery to the Czech Republic costs 1,190 CZK and express delivery 1,780 CZK. In total you pay 1,399 CZK, 2,589 CZK or 3,179 CZK, depending on delivery. Any official fees are paid separately, directly to the Chinese office.",
+          "The translation is usually ready 1–3 working days after the agency receives all your documents. Including the translation, allow up to 6 days within China, up to 10 days by express to the Czech Republic and up to 18 days by standard delivery. Parcels can be held up on the way or at customs, so order at least 3 weeks before you fly.",
       },
       {
-        question: "How long do the translation and delivery take?",
+        question: "Does the translation guarantee that I get the permit?",
         answer:
-          "The agency usually finishes the translation within 1–3 working days of receiving all your documents. As a guide, the whole process including translation takes up to 6 days within China, up to 18 days with standard delivery to the Czech Republic and up to 10 days with express delivery. The carrier or customs may cause delays, so it is best to order at least 3 weeks before you fly.",
-      },
-      {
-        question: "Does the translation guarantee that I get a permit?",
-        answer:
-          "No. The translation is one of the documents you need, not a driving permit. Before you order, check with the office where you will apply what it currently requires for the translation, the translator and the other documents. The office decides whether to accept your documents and issue the permit.",
+          "No. The office decides, and requirements for the translation can differ from city to city. Before you order, check them with the office or write to us and tell us where you will apply.",
       },
       {
         question: "What if the translation has a mistake or my parcel doesn't arrive?",
         answer:
-          "Write to kontakt@cinasolo.cz with your order number and a short description of the problem, without copies of your documents. We will help you get the translation corrected by the agency or the parcel traced. How it is put right, and whether you get money back, depends on the problem and on your legal rights; the details are in our terms.",
+          "Write to kontakt@cinasolo.cz and include your order number. We will take up a mistake with the agency and a lost parcel with the carrier. The terms explain when you are entitled to a refund.",
       },
       {
-        question: "Do I have to order the translation through Čína Solo?",
+        question: "Can I arrange the translation without you?",
         answer:
-          "No. Our help is optional. You can get the translation yourself from any translator who meets the requirements of the office where you will apply. What you get from Čína Solo is the practical guide and someone to coordinate the communication, payment and delivery.",
+          "Yes. You need an agency whose translation your office accepts. With us, you pay for not having to find one and deal with it yourself.",
       },
     ],
   },

@@ -98,7 +98,7 @@ const PricingSection = () => {
                         <span className="text-sm">
                           <strong className="font-semibold">{t.delivery[option]}</strong>
                           <span className="mt-0.5 block text-muted-foreground">
-                            {shippingCzk ? `${t.shipping} ${formatPrice(shippingCzk, language)}` : t.freeShipping}
+                            {shippingCzk ? `${t.shipping} ${formatPrice(shippingCzk, language)}` : t.freeShipping}, {t.deliveryTime[option]}
                           </span>
                         </span>
                         <span className="whitespace-nowrap text-sm font-semibold tabular-nums">{formatPrice(SERVICE_PRICE_CZK + shippingCzk, language)}</span>

@@ -4,7 +4,7 @@ const cs = {
   nav: {
     guide: "Jak řídit v Číně",
     howItWorks: "Jak to funguje",
-    package: "Co obsahuje služba",
+    package: "Balíček a cena",
     faq: "FAQ",
     blog: "Blog",
     cta: "Zobrazit balíček",
@@ -15,7 +15,7 @@ const cs = {
   anchors: { howItWorks: "jak-to-funguje", package: "balicek", faq: "faq" },
   footer: {
     owner: "© 2026 Čína Solo · Jan Ptáček · IČO 24398489",
-    summary: "Know-how a koordinace překladu u čínské agentury. Skeny dokladů zasíláte přímo agentuře.",
+    summary: "Průvodce řízením v Číně a zajištění překladu řidičáku.",
     terms: "Obchodní podmínky",
     privacy: "Ochrana osobních údajů",
     contact: "Kontakt",
@@ -42,7 +42,7 @@ const en: typeof cs = {
   nav: {
     guide: "Driving in China",
     howItWorks: "How it works",
-    package: "What you get",
+    package: "Package and price",
     faq: "FAQ",
     blog: "Blog",
     cta: "See the package",
@@ -53,7 +53,7 @@ const en: typeof cs = {
   anchors: { howItWorks: "how-it-works", package: "package", faq: "faq" },
   footer: {
     owner: "© 2026 Čína Solo · Jan Ptáček · Business ID (IČO) 24398489",
-    summary: "Know-how and help with ordering a translation from a Chinese agency. You send your scans straight to the agency.",
+    summary: "A guide to driving in China and help with translating your licence.",
     terms: "Terms",
     privacy: "Privacy",
     contact: "Contact",

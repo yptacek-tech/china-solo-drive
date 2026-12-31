@@ -21,6 +21,8 @@ const SEO = ({ title, description, page, schema }: SEOProps) => {
       <meta property="og:title" content={title} />
       {description && <meta property="og:description" content={description} />}
       <meta property="og:locale" content={language === "cs" ? "cs_CZ" : "en_GB"} />
+      <meta property="og:image" content={`${SITE_URL}/og-image-${language}.jpg`} />
+      <meta name="twitter:image" content={`${SITE_URL}/og-image-${language}.jpg`} />
       {canonical && <meta property="og:url" content={canonical} />}
       {canonical && <link rel="canonical" href={canonical} />}
       {page && <link rel="alternate" hrefLang="cs" href={SITE_URL + routes[page].cs} />}
