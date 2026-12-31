@@ -3,10 +3,17 @@ import { Mail, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SEO from "@/components/SEO";
+import { common } from "@/content/common";
+import { pages } from "@/content/pages";
+import { useLanguage } from "@/lib/i18n";
 
 const Kontakt = () => {
+  const { language, path } = useLanguage();
+  const t = pages[language].contact;
   return (
     <div className="min-h-screen bg-background">
+      <SEO title={t.title} page="contact" />
       <Navbar />
       
       <main className="pt-24 pb-20 md:pt-32 md:pb-28">
@@ -19,12 +26,12 @@ const Kontakt = () => {
           >
             {/* Headline */}
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-              Kontakt
+              {t.heading}
             </h1>
             
             {/* Subheadline */}
             <p className="text-lg text-muted-foreground mb-12">
-              Máte dotaz k balíčku, agentuře nebo doručení? Napište nám. Skeny dokladů k dotazu nepřikládejte.
+              {t.lead}
             </p>
 
             {/* Primary Action - Email Card */}
@@ -45,7 +52,7 @@ const Kontakt = () => {
                   kontakt@cinasolo.cz
                 </span>
                 <span className="text-sm text-muted-foreground">
-                  Klikněte pro odeslání e-mailu
+                  {t.emailHint}
                 </span>
               </div>
             </motion.a>
@@ -58,10 +65,10 @@ const Kontakt = () => {
               className="mb-16"
             >
               <Link
-                to="/#faq"
+                to={`${path("home")}#${common[language].anchors.faq}`}
                 className="inline-flex items-center gap-2 text-action hover:text-action/80 font-medium transition-colors group"
               >
-                Přejít na Časté dotazy (FAQ)
+                {t.faqLink}
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
             </motion.div>
@@ -74,9 +81,7 @@ const Kontakt = () => {
               className="pt-8 border-t border-border"
             >
               <div className="text-xs md:text-sm text-muted-foreground space-y-1">
-                <p>Provozovatel a koordinátor Čína Solo: Jan Ptáček</p>
-                <p>IČO: 24398489</p>
-                <p>Sídlo: Nad Okrouhlíkem 2372/14, 182 00 Praha, Česká republika</p>
+                {t.details.map(line => <p key={line}>{line}</p>)}
               </div>
             </motion.div>
           </motion.div>

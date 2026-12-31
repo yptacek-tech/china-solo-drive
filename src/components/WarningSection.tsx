@@ -1,7 +1,11 @@
 import { motion } from "framer-motion";
 import { AlertTriangle } from "lucide-react";
+import { home } from "@/content/home";
+import { useLanguage } from "@/lib/i18n";
 
 const WarningSection = () => {
+  const { language } = useLanguage();
+  const t = home[language].warning;
   return (
     <section className="py-6 md:py-8 bg-warning">
       <div className="container">
@@ -16,9 +20,8 @@ const WarningSection = () => {
             <AlertTriangle className="w-5 h-5 sm:w-6 sm:h-6 text-warning-foreground" />
           </div>
           <p className="text-warning-foreground font-medium text-sm sm:text-base md:text-lg">
-            <span className="font-bold">Překlad není povolení k řízení.</span>{" "}
-            O přijetí překladu a vydání oprávnění rozhoduje příslušný čínský úřad.
-            Před objednávkou si u něj ověřte aktuální požadavky.
+            <span className="font-bold">{t.strong}</span>{" "}
+            {t.text}
           </p>
         </motion.div>
       </div>
