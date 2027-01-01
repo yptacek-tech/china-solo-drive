@@ -47,7 +47,7 @@ const Hero = () => {
           >
             {t.lead}
           </motion.p>
-          <p className="mt-4 max-w-2xl text-sm text-primary-foreground/85 leading-relaxed">
+          <p className="mt-4 max-w-2xl text-sm sm:text-base font-semibold text-primary-foreground leading-relaxed">
             {t.note}
           </p>
 

@@ -61,10 +61,6 @@ const Success = () => {
               </ol>
             </div>
 
-            <p className="mb-8 text-sm text-muted-foreground">
-              {t.note}
-            </p>
-
             {/* Back Button */}
             <Button variant="outline" asChild>
               <Link to={path("home")} className="inline-flex items-center gap-2">

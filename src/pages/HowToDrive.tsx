@@ -24,7 +24,7 @@ const HowToDrive = () => {
             <h2 className="text-xl font-semibold text-foreground mb-3">{t.start.heading}</h2>
             <p>{t.start.text}</p>
             <a href={officialGuide} className="mt-4 inline-block underline text-foreground">{t.start.link}</a>
-            <p className="mt-2 text-sm">{t.start.checked} <time dateTime="2026-12-26">{t.start.checkedDate}</time>. {t.start.checkedNote}</p>
+            <p className="mt-2 text-sm">{t.start.checked} <time dateTime="2026-12-30">{t.start.checkedDate}</time>. {t.start.checkedNote}</p>
           </section>
           {t.sections.map(section => (
             <section key={section.heading}>

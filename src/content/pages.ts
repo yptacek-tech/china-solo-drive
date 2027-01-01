@@ -4,25 +4,23 @@ const cs = {
   contact: {
     title: "Kontakt | Čína Solo",
     heading: "Kontakt",
-    lead: "Máte dotaz k balíčku, agentuře nebo doručení? Napište nám. Skeny dokladů k dotazu nepřikládejte.",
-    emailHint: "Klikněte pro odeslání e-mailu",
-    faqLink: "Přejít na Časté dotazy (FAQ)",
+    lead: "Napište nám, kam a kdy jedete a co potřebujete vědět. Skeny dokladů prosím neposílejte.",
+    faqLink: "Přečíst si časté dotazy",
     details: [
-      "Provozovatel a koordinátor Čína Solo: Jan Ptáček",
+      "Čínu Solo provozuje Jan Ptáček",
       "IČO: 24398489",
       "Sídlo: Nad Okrouhlíkem 2372/14, 182 00 Praha, Česká republika",
     ],
   },
   success: {
     title: "Další kroky k vaší objednávce | Čína Solo",
-    heading: "Další kroky k vaší objednávce",
-    lead: "Po potvrzení platby vám pošleme průvodce a instrukce k přímému kontaktu s agenturou. Samotné zobrazení této stránky nepotvrzuje úhradu.",
+    heading: "Děkujeme",
+    lead: "Jakmile platba projde, pošleme vám e-mail s průvodcem a kontaktem na agenturu.",
     nextHeading: "Co bude následovat?",
     steps: [
-      "Vyčkejte na potvrzení platby a instrukce e-mailem. Pokud potvrzení nedorazí, napište na kontakt@cinasolo.cz bez příloh s doklady.",
-      "Potřebné podklady odešlete přímo agentuře na adresu v instrukcích, nikoli na kontaktní e-mail Čína Solo.",
+      "Počkejte na náš e-mail. Kdyby nedorazil, podívejte se do spamu nebo napište na kontakt@cinasolo.cz.",
+      "Skeny dokladů pošlete agentuře na adresu, kterou v e-mailu najdete. Nám je prosím neposílejte.",
     ],
-    note: "Objednávka se týká překladu a zprostředkování. Nejde o žádost o řidičské oprávnění ani o potvrzení jeho vydání.",
     back: "Zpět na úvodní stránku",
   },
   notFound: {
@@ -44,8 +42,7 @@ const en: typeof cs = {
   contact: {
     title: "Contact | Čína Solo",
     heading: "Contact",
-    lead: "Have a question about the package, the agency or delivery? Write to us in English or Czech. Please don't attach scans of your documents.",
-    emailHint: "Click to send an email",
+    lead: "Tell us where and when you are going and what you need to know. You can write in English or Czech. Please don't send scans of your documents.",
     faqLink: "Go to the FAQ",
     details: [
       "Čína Solo is run by Jan Ptáček",
@@ -55,14 +52,13 @@ const en: typeof cs = {
   },
   success: {
     title: "Next steps for your order | Čína Solo",
-    heading: "Next steps for your order",
-    lead: "Once your payment is confirmed, we will send you the guide and instructions for contacting the agency directly. Seeing this page does not mean that your payment went through.",
+    heading: "Thank you",
+    lead: "As soon as your payment goes through, we will email you the guide and the agency's contact details.",
     nextHeading: "What happens next?",
     steps: [
-      "Wait for an email with your payment confirmation and instructions. If it doesn't arrive, write to kontakt@cinasolo.cz without attaching any documents.",
-      "Send the required documents straight to the agency, to the address in the instructions. Please don't send them to the Čína Solo contact email.",
+      "Wait for our email. If it doesn't arrive, check your spam folder or write to kontakt@cinasolo.cz.",
+      "Send the scans of your documents to the agency, to the address in the email. Please don't send them to us.",
     ],
-    note: "Your order is for the translation and its arrangement. It is not an application for a driving permit or a confirmation that one will be issued.",
     back: "Back to the home page",
   },
   notFound: {

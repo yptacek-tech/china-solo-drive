@@ -1,6 +1,6 @@
 # Čína Solo: coordination and consent update
 
-The service is a package of practical know-how and coordination. Jan Ptáček remains the disclosed legal operator and payment recipient. The site does not describe him as the translator or licence issuer, or claim that taking payment removes contractual responsibilities.
+The service is a package of practical know-how and coordination. The operator remains the disclosed legal operator and payment recipient. The site does not describe the operator as the translator or licence issuer, or claim that taking payment removes contractual responsibilities.
 
 ## Confirmed operating description
 

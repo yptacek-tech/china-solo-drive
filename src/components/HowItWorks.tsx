@@ -22,9 +22,6 @@ const HowItWorks = () => {
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground">
             {t.heading}
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-muted-foreground">
-            {t.lead}
-          </p>
         </motion.div>
 
         {/* Steps Container with Gradient Line */}

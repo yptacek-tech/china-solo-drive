@@ -51,9 +51,6 @@ const Kontakt = () => {
                 <span className="text-xl md:text-2xl font-semibold text-foreground group-hover:text-action transition-colors">
                   kontakt@cinasolo.cz
                 </span>
-                <span className="text-sm text-muted-foreground">
-                  {t.emailHint}
-                </span>
               </div>
             </motion.a>
 
