@@ -18,6 +18,7 @@ const Privacy = lazy(() => import("./pages/Privacy"));
 const Kontakt = lazy(() => import("./pages/Kontakt"));
 const Success = lazy(() => import("./pages/Success"));
 const Blog = lazy(() => import("./pages/Blog"));
+const BlogArticle = lazy(() => import("./pages/BlogArticle"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const pageElements: Record<Page, ReactNode> = {
@@ -28,6 +29,8 @@ const pageElements: Record<Page, ReactNode> = {
   contact: <Kontakt />,
   success: <Success />,
   blog: <Blog />,
+  roadTrips: <BlogArticle page="roadTrips" />,
+  hainan: <BlogArticle page="hainan" />,
 };
 
 const queryClient = new QueryClient();

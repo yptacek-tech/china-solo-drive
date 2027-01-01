@@ -9,6 +9,7 @@ import { languageOf, pageOf, routes } from "@/lib/i18n";
 import { DELIVERY_CHECKOUTS } from "@/lib/stripe";
 import { trackPage } from "@/lib/tracking";
 import Success from "@/pages/Success";
+import { articles } from "./articles";
 import { common } from "./common";
 import { guide } from "./guide";
 import { home } from "./home";
@@ -38,7 +39,7 @@ const amounts = (value: unknown) =>
 const links = (value: unknown) => (texts(value).join(" ").match(/\{\w+\}/g) ?? []).filter(link => link !== "{original}");
 
 describe("Czech and English content", () => {
-  it.each(Object.entries({ common, guide, home, pages, privacy, terms }))("%s has the same structure, prices and links", (_, content) => {
+  it.each(Object.entries({ articles, common, guide, home, pages, privacy, terms }))("%s has the same structure, prices and links", (_, content) => {
     expect(shape(content.en)).toEqual(shape(content.cs));
     expect(amounts(content.en)).toEqual(amounts(content.cs));
     expect(links(content.en)).toEqual(links(content.cs));
