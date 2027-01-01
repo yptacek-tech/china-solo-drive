@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 export type Language = "cs" | "en";
 
 export const SITE_URL = "https://cinasolo.cz";
+export const dateLocale: Record<Language, string> = { cs: "cs-CZ", en: "en-GB" };
 
 /** Every page exists in both languages, so the header can always link to its counterpart. */
 export const routes = {
@@ -13,6 +14,8 @@ export const routes = {
   contact: { cs: "/kontakt", en: "/en/contact" },
   success: { cs: "/success", en: "/en/success" },
   blog: { cs: "/blog", en: "/en/blog" },
+  roadTrips: { cs: "/blog/kam-v-cine-autem", en: "/en/blog/where-to-drive-in-china" },
+  hainan: { cs: "/blog/chaj-nan-autem", en: "/en/blog/hainan-by-car" },
 } as const;
 
 export type Page = keyof typeof routes;

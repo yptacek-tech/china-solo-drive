@@ -4,24 +4,15 @@ import { ArrowRight, Calendar } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
+import { articleDates, articlePages, articles } from "@/content/articles";
 import { pages } from "@/content/pages";
-import { useLanguage, type Language } from "@/lib/i18n";
+import { dateLocale, useLanguage } from "@/lib/i18n";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-
-interface BlogPost {
-  slug: string;
-  title: string;
-  excerpt: string;
-  date: string;
-  image?: string;
-}
-
-const blogPosts: Record<Language, BlogPost[]> = { cs: [], en: [] };
 
 const Blog = () => {
   const { language, path } = useLanguage();
   const t = pages[language].blog;
-  const posts = blogPosts[language];
+  const posts = articlePages.map(page => ({ page, date: articleDates[page], ...articles[language][page] }));
   return (
     <div className="min-h-screen">
       <SEO
@@ -57,18 +48,18 @@ const Blog = () => {
             ) : (
               posts.map((post, index) => (
               <motion.div
-                key={post.slug}
+                key={post.page}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
               >
-                <Link to={`${path("blog")}/${post.slug}`}>
+                <Link to={path(post.page)}>
                   <Card className="h-full hover:shadow-lg transition-shadow cursor-pointer group">
                     <CardHeader>
                       <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
                         <Calendar className="h-4 w-4" />
                         <time dateTime={post.date}>
-                          {new Date(post.date).toLocaleDateString(language === "cs" ? "cs-CZ" : "en-GB")}
+                          {new Date(post.date).toLocaleDateString(dateLocale[language])}
                         </time>
                       </div>
                       <CardTitle className="group-hover:text-primary transition-colors">
