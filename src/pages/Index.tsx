@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import DrivingBasics from "@/components/DrivingBasics";
+import WarningSection from "@/components/WarningSection";
 import HowItWorks from "@/components/HowItWorks";
 import PricingSection from "@/components/PricingSection";
 import FAQSection from "@/components/FAQSection";
@@ -46,11 +46,12 @@ const Index = () => {
       <SEO
         title="Průvodce řízením v Číně a koordinace překladu | Čína Solo"
         description={SERVICE_DESCRIPTION}
+        canonical="https://cinasolo.cz/"
         schema={[serviceSchema, faqSchema]}
       />
       <Navbar />
       <Hero />
-      <DrivingBasics />
+      <WarningSection />
       <HowItWorks />
       <PricingSection />
       <SupportSection />

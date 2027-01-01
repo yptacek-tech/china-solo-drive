@@ -11,18 +11,23 @@ vi.mock("framer-motion", () => ({
 afterEach(cleanup);
 
 describe("delivery-specific checkout", () => {
-  it("defaults to the Czech checkout instead of offering free China shipping on a Czech address", () => {
+  it("defaults to standard delivery in Czechia with the matching total and checkout", () => {
     render(<MemoryRouter><PricingSection /></MemoryRouter>);
-    expect(screen.getByRole("radio", { name: /Doručení do ČR/ })).toBeChecked();
-    expect(screen.getByRole("link", { name: "Objednat balíček", exact: true }))
-      .toHaveAttribute("href", DELIVERY_CHECKOUTS.CZ.url);
+    expect(screen.getByRole("radio", { name: /Standardní doručení do ČR/ })).toBeChecked();
+    expect(screen.getByRole("status")).toHaveTextContent("2 589 Kč");
+    expect(screen.getByRole("link", { name: "Pokračovat k platbě" }))
+      .toHaveAttribute("href", DELIVERY_CHECKOUTS.CZ_STANDARD.url);
   });
-  it("routes a China delivery to the separate China-only checkout", () => {
+  it.each([
+    [/Expresní doručení do ČR/, "3 179 Kč", DELIVERY_CHECKOUTS.CZ_EXPRESS.url],
+    [/Doručení po Číně/, "1 399 Kč", DELIVERY_CHECKOUTS.CN.url],
+  ])("routes %s to the matching checkout and updates the total", (label, total, url) => {
     render(<MemoryRouter><PricingSection /></MemoryRouter>);
-    fireEvent.click(screen.getByRole("radio", { name: /Doručení v Číně/ }));
-    expect(screen.getByRole("radio", { name: /Doručení v Číně/ })).toBeChecked();
-    expect(screen.getByRole("radio", { name: /Doručení do ČR/ })).not.toBeChecked();
-    expect(screen.getByRole("link", { name: "Objednat balíček", exact: true }))
-      .toHaveAttribute("href", DELIVERY_CHECKOUTS.CN.url);
+    const option = screen.getByRole("radio", { name: label });
+    fireEvent.click(option);
+    expect(option).toBeChecked();
+    expect(screen.getByRole("radio", { name: /Standardní doručení do ČR/ })).not.toBeChecked();
+    expect(screen.getByRole("status")).toHaveTextContent(total);
+    expect(screen.getByRole("link", { name: "Pokračovat k platbě" })).toHaveAttribute("href", url);
   });
 });

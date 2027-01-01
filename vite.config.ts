@@ -4,7 +4,7 @@ import path from "path";
 import { componentTagger } from "lovable-tagger";
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ mode, isSsrBuild }) => ({
   server: {
     host: "::",
     port: 8080,
@@ -18,8 +18,10 @@ export default defineConfig(({ mode }) => ({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  ssr: { noExternal: ["react-helmet-async"] },
   build: {
-    rollupOptions: {
+    copyPublicDir: !isSsrBuild,
+    rollupOptions: isSsrBuild ? undefined : {
       output: {
         manualChunks: {
           "vendor-react": ["react", "react-dom", "react-router-dom"],
