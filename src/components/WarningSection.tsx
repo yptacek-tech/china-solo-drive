@@ -1,10 +1,12 @@
 import { motion } from "framer-motion";
 import { AlertTriangle } from "lucide-react";
+import { Link } from "react-router-dom";
 import { home } from "@/content/home";
+import { fill } from "@/lib/fill";
 import { useLanguage } from "@/lib/i18n";
 
 const WarningSection = () => {
-  const { language } = useLanguage();
+  const { language, path } = useLanguage();
   const t = home[language].warning;
   return (
     <section className="py-6 md:py-8 bg-warning">
@@ -21,7 +23,7 @@ const WarningSection = () => {
           </div>
           <p className="text-warning-foreground font-medium text-sm sm:text-base md:text-lg">
             <span className="font-bold">{t.strong}</span>{" "}
-            {t.text}
+            {fill(t.text, { contact: <Link to={path("contact")} className="underline">{t.contactLink}</Link> })}
           </p>
         </motion.div>
       </div>

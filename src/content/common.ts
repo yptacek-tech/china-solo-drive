@@ -14,7 +14,7 @@ const cs = {
   switchTo: { short: "EN", label: "English version" },
   anchors: { howItWorks: "jak-to-funguje", package: "balicek", faq: "faq" },
   footer: {
-    owner: "© 2026 Čína Solo · Jan Ptáček · IČO 24398489",
+    owner: "© 2026 Čína Solo",
     summary: "Průvodce řízením v Číně a zajištění překladu řidičáku.",
     terms: "Obchodní podmínky",
     privacy: "Ochrana osobních údajů",
@@ -52,7 +52,7 @@ const en: typeof cs = {
   switchTo: { short: "CZ", label: "Česká verze" },
   anchors: { howItWorks: "how-it-works", package: "package", faq: "faq" },
   footer: {
-    owner: "© 2026 Čína Solo · Jan Ptáček · Business ID (IČO) 24398489",
+    owner: "© 2026 Čína Solo",
     summary: "A guide to driving in China and help with translating your licence.",
     terms: "Terms",
     privacy: "Privacy",

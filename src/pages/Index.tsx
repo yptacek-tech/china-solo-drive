@@ -6,7 +6,6 @@ import PricingSection from "@/components/PricingSection";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
-import SupportSection from "@/components/SupportSection";
 import { common } from "@/content/common";
 import { home } from "@/content/home";
 import { routes, SITE_URL, useLanguage, type Language } from "@/lib/i18n";
@@ -22,9 +21,8 @@ const schemas = (language: Language) => {
       description: service.description,
       serviceType: service.type,
       provider: {
-        "@type": "Person",
-        name: "Jan Ptáček",
-        identifier: "24398489",
+        "@type": "Organization",
+        name: "Čína Solo",
         url: SITE_URL,
       },
       offers: {
@@ -62,7 +60,6 @@ const Index = () => {
       <WarningSection />
       <HowItWorks />
       <PricingSection />
-      <SupportSection />
       <FAQSection />
       <Footer />
     </div>

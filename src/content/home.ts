@@ -1,7 +1,7 @@
 import type { Language } from "@/lib/i18n";
 import type { DeliveryOption } from "@/lib/stripe";
 
-/** `{email}` and `{terms}` in `support` become links on the page. */
+/** `{contact}` in `warning` becomes a link on the page. */
 const cs = {
   title: "Řízení v Číně: průvodce a překlad řidičáku | Čína Solo",
   service: {
@@ -21,7 +21,8 @@ const cs = {
   },
   warning: {
     strong: "Samotný překlad k řízení nestačí.",
-    text: "Oprávnění vydává čínský úřad a žádáte o něj sami. Nevíte, jestli překlad ve vašem městě uznají? Napište nám ještě před objednávkou.",
+    text: "Oprávnění vydává čínský úřad a žádáte o něj sami. Nevíte, jestli překlad ve vašem městě uznají? {contact} ještě před objednávkou.",
+    contactLink: "Napište nám",
   },
   howItWorks: {
     heading: "Jak to funguje?",
@@ -76,15 +77,6 @@ const cs = {
     total: "Celkem včetně dopravy",
     cta: "Pokračovat k platbě",
     secure: "Platba kartou přes Stripe",
-  },
-  support: {
-    heading: "Kdo za tím stojí",
-    paragraphs: [
-      "Jmenuju se Jan Ptáček a provozuju Čínu Solo. Řízení v Číně znám z vlastních cest, třeba na vzdálenější část Velké zdi nebo po provincii Čching-chaj.",
-      "S dotazem nebo problémem s objednávkou pište přímo mně na {email}. Jen mi prosím neposílejte skeny dokladů. Jak řeším reklamace a zrušení objednávky, najdete v {terms}.",
-    ],
-    termsLink: "obchodních podmínkách",
-    details: "IČO 24398489 · Nad Okrouhlíkem 2372/14, 182 00 Praha",
   },
   faq: {
     heading: "Často kladené dotazy",
@@ -157,7 +149,8 @@ const en: typeof cs = {
   },
   warning: {
     strong: "The translation alone is not enough to drive.",
-    text: "A Chinese vehicle office issues the permit, and you apply for it yourself. Not sure if the office in your city will accept the translation? Write to us before you order.",
+    text: "A Chinese vehicle office issues the permit, and you apply for it yourself. Not sure if the office in your city will accept the translation? {contact} before you order.",
+    contactLink: "Write to us",
   },
   howItWorks: {
     heading: "How does it work?",
@@ -212,15 +205,6 @@ const en: typeof cs = {
     total: "Total including delivery",
     cta: "Continue to payment",
     secure: "Card payment through Stripe",
-  },
-  support: {
-    heading: "Who is behind Čína Solo",
-    paragraphs: [
-      "My name is Jan Ptáček and I run Čína Solo. I have driven in China myself, for example to a more remote part of the Great Wall and around Qinghai province.",
-      "If you have a question or a problem with your order, write to me directly at {email}. Please just don't send me scans of your documents. The {terms} explain how I handle complaints and cancellations.",
-    ],
-    termsLink: "terms",
-    details: "Business ID (IČO) 24398489 · Nad Okrouhlíkem 2372/14, 182 00 Prague, Czech Republic",
   },
   faq: {
     heading: "Frequently asked questions",
