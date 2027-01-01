@@ -15,15 +15,20 @@ export const DELIVERY_CHECKOUTS = {
   },
 } as const;
 
-/**
- * Stripe copies UTM parameters to the page it returns to after payment, so an
- * English customer can be sent on to the English version of that page.
- */
-export const RETURN_LANGUAGE_PARAM = "utm_content";
-export const checkoutUrl = (option: DeliveryOption, language: Language) =>
-  DELIVERY_CHECKOUTS[option].url + (language === "en" ? `?${RETURN_LANGUAGE_PARAM}=en` : "");
-
 export type DeliveryOption = keyof typeof DELIVERY_CHECKOUTS;
+
+/**
+ * English copies of the same three options: same prices, English texts, English
+ * terms, and a return to /en/success. Change a price in both sets in Stripe.
+ */
+const ENGLISH_CHECKOUT_URLS: Record<DeliveryOption, string> = {
+  CZ_STANDARD: "https://buy.stripe.com/8x26oI9ea1hPeNdd1F5gc0a",
+  CZ_EXPRESS: "https://buy.stripe.com/eVq8wQbmi3pXbB15zd5gc0b",
+  CN: "https://buy.stripe.com/bJe7sM8a63pX8oPf9N5gc0c",
+};
+
+export const checkoutUrl = (option: DeliveryOption, language: Language) =>
+  language === "en" ? `${ENGLISH_CHECKOUT_URLS[option]}?locale=en` : DELIVERY_CHECKOUTS[option].url;
 
 // Existing Czech checkout with both shipping methods.
 export const STRIPE_CHECKOUT_URL = "https://buy.stripe.com/7sY00k2PMf8F34v3r55gc03";

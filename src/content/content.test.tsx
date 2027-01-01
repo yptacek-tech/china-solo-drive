@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import PricingSection from "@/components/PricingSection";
 import { CookieConsentProvider } from "@/hooks/useCookieConsent";
 import { languageOf, pageOf, routes } from "@/lib/i18n";
-import { DELIVERY_CHECKOUTS } from "@/lib/stripe";
+import { checkoutUrl, DELIVERY_CHECKOUTS, type DeliveryOption } from "@/lib/stripe";
 import { trackPage } from "@/lib/tracking";
 import Success from "@/pages/Success";
 import { common } from "./common";
@@ -53,16 +53,26 @@ describe("English pages", () => {
     expect(pageOf("/en/terms")).toBe("terms");
     expect(pageOf("/en/nothing")).toBeUndefined();
   });
-  it("shows the same prices and marks the checkout as English", () => {
+  it("shows the same prices and leads to the English checkout", () => {
     show(<PricingSection />, routes.home.en);
     expect(screen.getByRole("status")).toHaveTextContent("2,589 CZK");
     expect(screen.getByRole("link", { name: "Continue to payment" }))
-      .toHaveAttribute("href", `${DELIVERY_CHECKOUTS.CZ_STANDARD.url}?utm_content=en`);
+      .toHaveAttribute("href", checkoutUrl("CZ_STANDARD", "en"));
+  });
+  it("never sends an English customer to a Czech checkout", () => {
+    const options = Object.keys(DELIVERY_CHECKOUTS) as DeliveryOption[];
+    const english = options.map(option => checkoutUrl(option, "en"));
+    expect(new Set(english).size).toBe(options.length);
+    options.forEach((option, index) => {
+      expect(english[index]).toMatch(/^https:\/\/buy\.stripe\.com\/\w+\?locale=en$/);
+      expect(english[index]).not.toContain(DELIVERY_CHECKOUTS[option].url);
+      expect(checkoutUrl(option, "cs")).toBe(DELIVERY_CHECKOUTS[option].url);
+    });
   });
   it.each([
-    ["/success?utm_content=en", pages.en.success.heading],
-    ["/success", pages.cs.success.heading],
-  ])("returns from payment at %s to the right language", (address, heading) => {
+    [routes.success.en, pages.en.success.heading],
+    [routes.success.cs, pages.cs.success.heading],
+  ])("shows the page after payment at %s in the right language", (address, heading) => {
     show(<Routes>
       <Route path={routes.success.cs} element={<Success />} />
       <Route path={routes.success.en} element={<Success />} />
