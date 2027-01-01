@@ -1,22 +1,16 @@
 import { motion } from "framer-motion";
-import { Link, Navigate, useSearchParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { CheckCircle, ArrowLeft, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { pages } from "@/content/pages";
-import { routes, useLanguage } from "@/lib/i18n";
-import { RETURN_LANGUAGE_PARAM } from "@/lib/stripe";
+import { useLanguage } from "@/lib/i18n";
 
 const Success = () => {
   const { language, path } = useLanguage();
-  const [params] = useSearchParams();
   const t = pages[language].success;
-  // Both languages use the same Stripe links, which always return to the Czech page.
-  if (language === "cs" && params.get(RETURN_LANGUAGE_PARAM) === "en") {
-    return <Navigate to={routes.success.en} replace />;
-  }
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <SEO title={t.title} />
