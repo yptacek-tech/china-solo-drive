@@ -1,5 +1,7 @@
 import { motion } from "framer-motion";
-import { faqItems } from "@/lib/service";
+import { common } from "@/content/common";
+import { home } from "@/content/home";
+import { useLanguage } from "@/lib/i18n";
 import {
   Accordion,
   AccordionContent,
@@ -8,8 +10,10 @@ import {
 } from "@/components/ui/accordion";
 
 const FAQSection = () => {
+  const { language } = useLanguage();
+  const t = home[language].faq;
   return (
-    <section id="faq" className="py-20 md:py-28 bg-secondary/30">
+    <section id={common[language].anchors.faq} className="py-20 md:py-28 bg-secondary/30">
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -19,10 +23,10 @@ const FAQSection = () => {
           className="text-center max-w-2xl mx-auto mb-12"
         >
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground">
-            Často kladené dotazy
+            {t.heading}
           </h2>
           <p className="mt-4 text-base sm:text-lg text-muted-foreground">
-            Odpovědi na nejčastější otázky našich zákazníků
+            {t.lead}
           </p>
         </motion.div>
 
@@ -34,7 +38,7 @@ const FAQSection = () => {
           className="max-w-2xl mx-auto"
         >
           <Accordion type="single" collapsible className="space-y-4">
-            {faqItems.map((item, index) => (
+            {t.items.map((item, index) => (
               <AccordionItem
                 key={index}
                 value={`item-${index}`}

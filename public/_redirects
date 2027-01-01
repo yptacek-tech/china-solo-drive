@@ -1,2 +1,5 @@
-/jak-ridit-v-cine   /jak-ridit-v-cine.html   200
-/*                  /index.html             200
+/jak-ridit-v-cine      /jak-ridit-v-cine.html      200
+/en/driving-in-china   /en-driving-in-china.html   200
+/en                    /en.html                    200
+/en/*                  /en.html                    200
+/*                     /index.html                 200

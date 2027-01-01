@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -9,7 +9,7 @@ import CookieBanner from "./components/CookieBanner";
 import AnalyticsLoader from "./components/AnalyticsLoader";
 import ScrollToTop from "./components/ScrollToTop";
 import { CookieConsentProvider } from "@/hooks/useCookieConsent";
-import { drivingGuidePath } from "@/lib/drivingGuide";
+import { routes, type Page } from "@/lib/i18n";
 import HowToDrive from "./pages/HowToDrive";
 
 // Lazy load non-critical pages
@@ -19,6 +19,16 @@ const Kontakt = lazy(() => import("./pages/Kontakt"));
 const Success = lazy(() => import("./pages/Success"));
 const Blog = lazy(() => import("./pages/Blog"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+
+const pageElements: Record<Page, ReactNode> = {
+  home: <Index />,
+  guide: <HowToDrive />,
+  terms: <Terms />,
+  privacy: <Privacy />,
+  contact: <Kontakt />,
+  success: <Success />,
+  blog: <Blog />,
+};
 
 const queryClient = new QueryClient();
 
@@ -39,13 +49,8 @@ const App = () => (
         <ScrollToTop />
         <Suspense fallback={<PageLoader />}>
           <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path={drivingGuidePath} element={<HowToDrive />} />
-            <Route path="/obchodni-podminky" element={<Terms />} />
-            <Route path="/ochrana-osobnich-udaju" element={<Privacy />} />
-            <Route path="/kontakt" element={<Kontakt />} />
-            <Route path="/success" element={<Success />} />
-            <Route path="/blog" element={<Blog />} />
+            {(Object.keys(routes) as Page[]).flatMap(page =>
+              Object.values(routes[page]).map(path => <Route key={path} path={path} element={pageElements[page]} />))}
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

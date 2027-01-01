@@ -1,16 +1,21 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { home } from "@/content/home";
+import { useLanguage } from "@/lib/i18n";
+import { common } from "@/content/common";
 import heroImage from "@/assets/hero-road.jpg";
 
 const Hero = () => {
+  const { language } = useLanguage();
+  const t = home[language].hero;
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <img
           src={heroImage}
-          alt="Horská silnice v Číně"
+          alt={t.imageAlt}
           className="w-full h-full object-cover"
         />
         {/* Gradient Overlay */}
@@ -28,8 +33,8 @@ const Hero = () => {
             style={{ willChange: "opacity, transform" }}
           >
             <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-extrabold text-primary-foreground leading-tight text-balance">
-              Připravte se na řízení{" "}
-              <span className="text-action">v Číně.</span>
+              {t.heading}{" "}
+              <span className="text-action">{t.headingAccent}</span>
             </h1>
           </motion.div>
 
@@ -40,14 +45,10 @@ const Hero = () => {
             style={{ willChange: "opacity, transform" }}
             className="mt-6 text-sm sm:text-base md:text-lg text-primary-foreground/85 max-w-2xl"
           >
-            Dostanete praktického průvodce a pomoc s objednávkou překladu.
-            Vy zaplatíte jednou, my uhradíme překlad čínské agentuře
-            a domluvíme jeho doručení. Skeny dokladů posíláte přímo agentuře.
+            {t.lead}
           </motion.p>
           <p className="mt-4 max-w-2xl text-sm text-primary-foreground/85 leading-relaxed">
-            Čína Solo poskytuje know-how a koordinaci. Překlad vyhotovuje agentura;
-            žádost o řidičské oprávnění si vyřídíte u čínského úřadu.
-            Samotný překlad k řízení neopravňuje.
+            {t.note}
           </p>
 
           <motion.div
@@ -58,8 +59,8 @@ const Hero = () => {
             className="mt-10 flex flex-col sm:flex-row gap-4"
           >
             <Button variant="hero" size="xl" asChild>
-              <a href="#balicek" className="group">
-                Zobrazit balíček a cenu
+              <a href={`#${common[language].anchors.package}`} className="group">
+                {t.cta}
                 <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
               </a>
             </Button>

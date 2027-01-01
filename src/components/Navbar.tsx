@@ -1,15 +1,18 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { common } from "@/content/common";
+import { useLanguage } from "@/lib/i18n";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const location = useLocation();
-  const isHomePage = location.pathname === "/";
-  const isHeroPage = isHomePage || location.pathname === "/jak-ridit-v-cine";
+  const { language, page, other, otherPath, path } = useLanguage();
+  const { nav, anchors, switchTo } = common[language];
+  const isHomePage = page === "home";
+  const section = (id: string) => (isHomePage ? "" : path("home")) + `#${id}`;
   const rafId = useRef<number>(0);
 
   useEffect(() => {
@@ -28,12 +31,24 @@ const Navbar = () => {
   }, []);
 
   const navLinks = [
-    { href: "/jak-ridit-v-cine", label: "Jak řídit v Číně", isRoute: true },
-    { href: isHomePage ? "#jak-to-funguje" : "/#jak-to-funguje", label: "Jak to funguje", isRoute: false },
-    { href: isHomePage ? "#balicek" : "/#balicek", label: "Co obsahuje služba", isRoute: false },
-    { href: isHomePage ? "#faq" : "/#faq", label: "FAQ", isRoute: false },
-    { href: "/blog", label: "Blog", isRoute: true },
+    { href: path("guide"), label: nav.guide, isRoute: true },
+    { href: section(anchors.howItWorks), label: nav.howItWorks, isRoute: false },
+    { href: section(anchors.package), label: nav.package, isRoute: false },
+    { href: section(anchors.faq), label: nav.faq, isRoute: false },
+    { href: path("blog"), label: nav.blog, isRoute: true },
   ];
+
+  const languageLink = (
+    <Link
+      to={otherPath}
+      hrefLang={other}
+      aria-label={switchTo.label}
+      onClick={() => setIsMobileMenuOpen(false)}
+      className="p-2 md:-ml-3 md:-mr-2 text-sm font-medium text-muted-foreground transition-colors hover:text-action"
+    >
+      {switchTo.short}
+    </Link>
+  );
 
   return (
     <motion.nav
@@ -46,7 +61,7 @@ const Navbar = () => {
       <div className="container mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2">
+          <Link to={path("home")} className="flex items-center gap-2">
             <img src="/icon.svg" alt="Čína Solo" className="h-8 w-8" />
             <span className="text-lg sm:text-xl md:text-2xl font-bold transition-colors text-foreground">
               Čína Solo
@@ -54,7 +69,7 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-5 lg:gap-8">
             {navLinks.map((link) => (
               link.isRoute ? (
                 <Link
@@ -75,19 +90,23 @@ const Navbar = () => {
               )
             ))}
             <Button variant="nav" size="default" asChild>
-              <a href={isHomePage ? "#balicek" : "/#balicek"}>Zobrazit balíček</a>
+              <a href={section(anchors.package)}>{nav.cta}</a>
             </Button>
+            {languageLink}
           </div>
 
           {/* Mobile Menu Button */}
+          <div className="flex items-center gap-1 md:hidden">
+          {languageLink}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label={isMobileMenuOpen ? "Zavřít menu" : "Otevřít menu"}
+            aria-label={isMobileMenuOpen ? nav.closeMenu : nav.openMenu}
             aria-expanded={isMobileMenuOpen}
-            className="md:hidden p-2 rounded-lg transition-colors text-foreground"
+            className="p-2 rounded-lg transition-colors text-foreground"
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
+          </div>
         </div>
       </div>
 
@@ -123,8 +142,8 @@ const Navbar = () => {
                 )
               ))}
               <Button variant="action" size="lg" className="w-full" asChild>
-                <a href={isHomePage ? "#balicek" : "/#balicek"} onClick={() => setIsMobileMenuOpen(false)}>
-                  Zobrazit balíček
+                <a href={section(anchors.package)} onClick={() => setIsMobileMenuOpen(false)}>
+                  {nav.cta}
                 </a>
               </Button>
             </div>

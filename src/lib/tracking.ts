@@ -1,4 +1,5 @@
 import type { CookiePreferences } from "@/hooks/useCookieConsent";
+import { pageOf } from "@/lib/i18n";
 
 export const GA_ID = "G-G0TRYRJ6J5";
 export const ADS_ID = "AW-18281639357";
@@ -109,7 +110,7 @@ export function applyTrackingConsent(preferences: CookiePreferences) {
 
 export function trackPage(pathname: string, preferences: CookiePreferences) {
   // A public return URL is not proof of payment. Never send its Stripe session ID.
-  if (pathname === "/success") return;
+  if (pageOf(pathname) === "success") return;
   const pageLocation = window.location.origin + pathname;
   if (preferences.analytics) window.gtag?.("event", "page_view", {
     send_to: GA_ID, page_path: pathname, page_location: pageLocation,

@@ -1,33 +1,16 @@
 import { motion } from "framer-motion";
 import { CreditCard, Mail, Plane } from "lucide-react";
+import { common } from "@/content/common";
+import { home } from "@/content/home";
+import { useLanguage } from "@/lib/i18n";
 
-const steps = [
-  {
-    icon: CreditCard,
-    step: "1",
-    title: "Jedna objednávka a platba",
-    description:
-      "Vyberete doručení a zaplatíte balíček. Zahrnuje průvodce, koordinaci a náklady na překlad. Platbu agentuře a domluvu objednávky vyřídíme za vás.",
-  },
-  {
-    icon: Mail,
-    step: "2",
-    title: "Agentura vyhotoví překlad",
-    description:
-      "Dostanete kontakt a instrukce. Skeny potřebných dokladů pošlete přímo agentuře, která překlad vyhotoví. Čína Solo jejich kopie nevyžaduje; řešíme stav objednávky.",
-  },
-  {
-    icon: Plane,
-    step: "3",
-    title: "Překlad vám dorazí",
-    description:
-      "Koordinujeme doručení na vybranou adresu. S průvodcem se připravíte na osobní návštěvu úřadu, kde podáte vlastní žádost. O vydání oprávnění rozhoduje úřad.",
-  },
-];
+const icons = [CreditCard, Mail, Plane];
 
 const HowItWorks = () => {
+  const { language } = useLanguage();
+  const t = home[language].howItWorks;
   return (
-    <section id="jak-to-funguje" className="py-20 md:py-28 bg-background">
+    <section id={common[language].anchors.howItWorks} className="py-20 md:py-28 bg-background">
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -37,10 +20,10 @@ const HowItWorks = () => {
           className="text-center max-w-2xl mx-auto mb-16"
         >
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground">
-            Jak to funguje?
+            {t.heading}
           </h2>
           <p className="mt-4 text-base sm:text-lg text-muted-foreground">
-            My řešíme komunikaci a platbu, agentura překládá, vy máte své doklady pod kontrolou.
+            {t.lead}
           </p>
         </motion.div>
 
@@ -56,9 +39,11 @@ const HowItWorks = () => {
           />
 
           <div className="grid md:grid-cols-3 gap-4 sm:gap-6 md:gap-12 items-stretch">
-            {steps.map((item, index) => (
+            {t.steps.map((item, index) => {
+              const Icon = icons[index];
+              return (
               <motion.div
-                key={item.step}
+                key={index}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
@@ -74,13 +59,13 @@ const HowItWorks = () => {
                         boxShadow: "0 0 15px hsla(var(--action), 0.5), 0 0 30px hsla(var(--action), 0.3), 0 0 45px hsla(var(--action), 0.1)"
                       }}
                     >
-                      {item.step}
+                      {index + 1}
                     </span>
                   </div>
 
                   {/* Icon */}
                   <div className="mt-4 mb-5 flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-lg bg-secondary transition-all duration-300 group-hover:bg-action/10">
-                    <item.icon className="w-5 h-5 sm:w-6 sm:h-6 text-primary transition-colors duration-300 group-hover:text-action" />
+                    <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-primary transition-colors duration-300 group-hover:text-action" />
                   </div>
 
                   {/* Content */}
@@ -92,7 +77,8 @@ const HowItWorks = () => {
                   </p>
                 </div>
               </motion.div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
